@@ -30,8 +30,8 @@ public enum FishSpecies {
     public double price(){
          return price;
     }
-    public String getAvatarPath (){
-        return avatarPath;
+    public String getAvatarPath ()  {
+         return avatarPath;
     }
 
 
