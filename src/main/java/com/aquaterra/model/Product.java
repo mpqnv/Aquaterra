@@ -1,6 +1,6 @@
-package com.aquaterra.store;
+package com.aquaterra.model;
 
-public interface Product {
+public class Product {
 
     public final String id;
 

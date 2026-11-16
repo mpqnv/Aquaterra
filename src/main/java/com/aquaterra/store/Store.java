@@ -1,5 +1,7 @@
 package com.aquaterra.store;
 
+import com.aquaterra.model.Product;
+
 import java.util.ArrayList;
 
 public class Store {

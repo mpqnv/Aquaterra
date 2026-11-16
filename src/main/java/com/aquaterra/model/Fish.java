@@ -1,15 +1,16 @@
 package com.aquaterra.model;
 
-import com.aquaterra.store.Product;
+import com.aquaterra.model.Product;
 
-public class Fish  {
+public class Fish extends Product  {
     private FishSpecies species;
     private String name;
     private boolean inAquarium;
     private double health;
     private double hunger;
 
-    public Fish(FishSpecies species) {
+    public Fish(String id, FishSpecies species) {
+        super(id);
         this.species = species;
         this.inAquarium = false;
         this.name = species.getSpeciesName();
