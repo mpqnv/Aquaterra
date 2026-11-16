@@ -13,6 +13,6 @@ public class FishFactory {
 
         FishSpecies randomSpecies = species[index];
 
-        return new Fish(randomSpecies);
+        return new Fish("fish_id", randomSpecies);
     }
 }
