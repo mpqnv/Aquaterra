@@ -40,4 +40,23 @@ public class Fish extends Product  {
     public void setName(String name) {
         this.name = name;
     }
+    public void setInAquarium(boolean inAquarium) {
+    this.inAquarium = inAquarium;
+    }
+
+    public void setHealth(double health) {
+        if (!Double.isFinite(health)) {
+            throw new IllegalArgumentException("Health must be finite");
+        }
+
+        this.health = Math.max(0.0, Math.min(100.0, health));
+    }
+
+    public void setHunger(double hunger) {
+        if (!Double.isFinite(hunger)) {
+            throw new IllegalArgumentException("Hunger must be finite");
+        }
+
+        this.hunger = Math.max(0.0, Math.min(100.0, hunger));
+    }
 }
