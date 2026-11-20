@@ -64,10 +64,9 @@ public class Fish extends Product {
     }
 
     public void setHunger(double hunger) {
-        if (!Double.isFinite(hunger)) {
-            throw new IllegalArgumentException("Hunger must be finite");
+        if (hunger > 0 || hunger < 100) {
+            this.hunger = hunger;
         }
-        this.hunger = Math.max(0.0, Math.min(100.0, hunger));
     }
 
 }
