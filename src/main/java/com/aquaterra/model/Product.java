@@ -1,8 +1,8 @@
 package com.aquaterra.model;
 
-public class Product {
+public abstract class Product {
 
-    public final String id;
+    private final String id;
     private final double price;
 
     public Product(String id, double price) {

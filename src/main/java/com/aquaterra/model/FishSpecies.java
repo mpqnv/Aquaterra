@@ -1,5 +1,4 @@
 package com.aquaterra.model;
-import java.util.random.RandomGenerator;
 
 public enum FishSpecies {
     GOLDFISH("Goldfish", 10.0, "goldfish.png"),
@@ -18,21 +17,30 @@ public enum FishSpecies {
     private final double price;
     private final String avatarPath;
 
-     FishSpecies(String speciesName, double price, String avatarPath) {
+    FishSpecies(String speciesName, double price, String avatarPath) {
+        if (speciesName == null || speciesName.isBlank()) {
+            throw new IllegalArgumentException("Species name cannot be blank");
+        }
+        if (price < 0) {
+            throw new IllegalArgumentException("Price cannot be negative");
+        }
+        if (avatarPath == null || avatarPath.isBlank()) {
+            throw new IllegalArgumentException("Avatar path cannot be blank");
+        }
         this.speciesName = speciesName;
         this.price = price;
         this.avatarPath = avatarPath;
     }
 
-    public String getSpeciesName(){
-         return speciesName;
-    }
-    public double price(){
-         return price;
-    }
-    public String getAvatarPath ()  {
-         return avatarPath;
+    public String getSpeciesName() {
+        return speciesName;
     }
 
+    public double getPrice() {
+        return price;
+    }
 
+    public String getAvatarPath() {
+        return avatarPath;
+    }
 }

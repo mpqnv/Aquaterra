@@ -10,12 +10,11 @@ public class Aquarium extends Product {
 
     public Aquarium(String id, int capacity) {
         super(id);
-
         if (capacity < 1) {
             throw new IllegalArgumentException("Capacity must be positive");
         }
-
         this.capacity = capacity;
+
     }
 
     public int getCapacity() {

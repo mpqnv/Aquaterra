@@ -8,12 +8,7 @@ public class Fish extends Product {
     private double hunger;
 
     public Fish(String id, FishSpecies species) {
-        super(id, 0.0);
-        initFish(species);
-    }
-
-    public Fish(String id, FishSpecies species, double price) {
-        super(id, price);
+        super(id, species.getPrice());
         initFish(species);
     }
 
@@ -57,10 +52,9 @@ public class Fish extends Product {
     }
 
     public void setHealth(double health) {
-        if (!Double.isFinite(health)) {
-            throw new IllegalArgumentException("Health must be finite");
+        if (health <= 100 && health >= 0) {
+            this.health = health;
         }
-        this.health = Math.max(0.0, Math.min(100.0, health));
     }
 
     public void setHunger(double hunger) {
