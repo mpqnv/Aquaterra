@@ -1,7 +1,6 @@
 package com.aquaterra.store;
 
-import com.aquaterra.model.Inventory;
-import com.aquaterra.model.Product;
+import com.aquaterra.model.*;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -9,10 +8,14 @@ import java.util.List;
 
 public class StoreService {
 
-    private final List<Product> catalog = new ArrayList<>();
+    private List<Product> catalog = new ArrayList<>();
+
+    public StoreService() {
+        populate();
+    }
 
     public Product buyProduct(Inventory inventory, Product product) {
-        if (inventory == null || product == null) {
+        if (inventory == null || product == null || !catalog.contains(product)) {
             return null;
         }
         if (inventory.getMoney() < product.getPrice()) {
@@ -21,6 +24,18 @@ public class StoreService {
         inventory.addProduct(product);
         inventory.setMoney(inventory.getMoney() - product.getPrice());
         return product;
+    }
+
+    private void populate() {
+        for (int i = 0; i < 3; i++) {
+            catalog.add(FishFactory.createRandomFish());
+        }
+    }
+
+    public void resetStore() {
+        List<Product> newCatalog =  new ArrayList<>();
+        catalog = newCatalog;
+        populate();
     }
 
     /**
