@@ -11,14 +11,15 @@ public class StoreService {
 
     private final List<Product> catalog = new ArrayList<>();
 
-    public Product buyProduct(double balance, Inventory inventory, Product product) {
+    public Product buyProduct(Inventory inventory, Product product) {
         if (inventory == null || product == null) {
             return null;
         }
-        if (balance < product.getPrice()) {
+        if (inventory.getMoney() < product.getPrice()) {
             return null;
         }
         inventory.addProduct(product);
+        inventory.setMoney(inventory.getMoney() - product.getPrice());
         return product;
     }
 
@@ -28,4 +29,5 @@ public class StoreService {
     public List<Product> getAvailableProducts() {
         return Collections.unmodifiableList(catalog);
     }
+
 }
