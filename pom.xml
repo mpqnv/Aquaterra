@@ -31,6 +31,12 @@
             <version>${javafx.version}</version>
         </dependency>
 
+        <!-- JavaFX Audio / Media Playback -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-media</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
         <!-- JSON Saving and Loading -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
