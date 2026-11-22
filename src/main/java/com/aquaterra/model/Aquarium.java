@@ -4,12 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class Aquarium extends Product {
+public class Aquarium {
     private final int capacity;
     private final List<Fish> fish = new ArrayList<>();
 
-    public Aquarium(String id, int capacity) {
-        super(id);
+    public Aquarium(int capacity) {
         if (capacity < 1) {
             throw new IllegalArgumentException("Capacity must be positive");
         }

@@ -7,7 +7,7 @@ import java.util.List;
 public class Inventory {
     private int fishFood;
     private final List<Fish> ownedFish;
-    private int money;
+    private double money;
 
 
     public Inventory(int startingMoney, int startingFishFood) {
@@ -52,11 +52,11 @@ public class Inventory {
         return Collections.unmodifiableList(ownedFish);
     }
 
-    public int getMoney() {
+    public double getMoney() {
         return money;
     }
 
-    public void setMoney(int money) {
+    public void setMoney(double money) {
         if (money >= 0) {
             this.money = money;
         }
