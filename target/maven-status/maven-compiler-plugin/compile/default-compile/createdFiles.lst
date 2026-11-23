@@ -1,1 +1,14 @@
-com\aquaterra\Main.class
+com/aquaterra/store/Store.class
+com/aquaterra/model/Inventory.class
+com/aquaterra/GameState.class
+com/aquaterra/store/StoreCatalog.class
+com/aquaterra/store/StoreService.class
+com/aquaterra/model/Equipment.class
+com/aquaterra/model/FishFactory.class
+com/aquaterra/model/Product.class
+com/aquaterra/model/Aquarium.class
+com/aquaterra/model/FishSpecies.class
+com/aquaterra/model/EquipmentFactory.class
+com/aquaterra/Main.class
+com/aquaterra/model/EquipmentTypes.class
+com/aquaterra/model/Fish.class
