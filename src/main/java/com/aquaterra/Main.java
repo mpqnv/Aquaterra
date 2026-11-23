@@ -32,15 +32,6 @@ public class Main extends Application {
         background.fitHeightProperty().bind(root.heightProperty());
 
         Scene scene = new Scene(root, 800, 600);
-        scene.setOnMouseClicked(e -> {
-            if (e.getButton() == MouseButton.PRIMARY) {
-                double x = e.getX() / scene.getWidth();  // 0.0 (left) to 1.0 (right)
-                double y = e.getY() / scene.getHeight(); // 0.0 (top)  to 1.0 (bottom)
-
-                System.out.printf("Ratio: (%.2f, %.2f)%n", x, y);
-            }
-        });
-
         stage.setTitle("Aquaterra");
         stage.setScene(scene);
         stage.show();
