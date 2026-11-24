@@ -12,7 +12,7 @@ public enum FishSpecies {
     private final String speciesName;
     private final double price;
     private final String avatarPath;
-    private final Equipment
+    //TODO: add 1 required equipment type to stay alive for each fish
 
     FishSpecies(String speciesName, double price, String avatarPath) {
         if (speciesName == null || speciesName.isBlank()) {
