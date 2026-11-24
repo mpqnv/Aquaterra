@@ -3,7 +3,6 @@ package com.aquaterra.model;
 public enum FishSpecies {
     GOLDFISH("Goldfish", 10.0, "goldfish.png"),
     SEAHORSE("Sea Horse", 5.0, "seahorse.gif"),
-    OCEANSUNFISH("Ocean Sunfish", 25.0, "oceansunfish.gif"),
     YELLOWTANG("Yellow Tang", 3.0, "yellowtang.png"),
     BETTA("Betta Fish", 7.0, "betta.png"),
     OCTOPUS("Octopus", 60.0, "octopus.png"),
@@ -13,6 +12,7 @@ public enum FishSpecies {
     private final String speciesName;
     private final double price;
     private final String avatarPath;
+    private final Equipment
 
     FishSpecies(String speciesName, double price, String avatarPath) {
         if (speciesName == null || speciesName.isBlank()) {

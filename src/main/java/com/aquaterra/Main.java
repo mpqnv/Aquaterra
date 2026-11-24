@@ -18,7 +18,7 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) {
-        var resource = getClass().getResource("/aquariumbackground/aquarium.gif");
+        var resource = getClass().getResource("/aquariumbackground/aquarium2.gif");
         if (resource == null) {
             throw new IllegalStateException("Could not find /aquariumbackground/aquarium.gif");
         }

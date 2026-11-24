@@ -38,7 +38,7 @@ public class Fish extends Product {
     public double getHunger() {
         return hunger;
     }
-
+    
     public boolean getInAquarium() {
         return inAquarium;
     }
