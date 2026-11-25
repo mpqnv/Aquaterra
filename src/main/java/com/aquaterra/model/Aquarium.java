@@ -7,6 +7,7 @@ import java.util.Objects;
 public class Aquarium {
     private final int capacity;
     private final List<Fish> fish = new ArrayList<>();
+    private final List<EquipmentTypes> equipmentList = new ArrayList<>();
 
     public Aquarium(int capacity) {
         if (capacity < 1) {
@@ -34,18 +35,21 @@ public class Aquarium {
         if (isFull() || newFish.getInAquarium() || fish.contains(newFish)) {
             return false;
         }
-
         fish.add(newFish);
         newFish.setInAquarium(true);
         return true;
     }
-
     public boolean removeFish(Fish existingFish) {
         if (!fish.remove(existingFish)) {
             return false;
         }
-
         existingFish.setInAquarium(false);
         return true;
+    }
+    public void addEquipment(EquipmentTypes newEquipment) {
+        equipmentList.add(newEquipment);
+    }
+    public boolean checkForEquipment(EquipmentTypes equipment) {
+        return equipmentList.contains(equipment);
     }
 }
