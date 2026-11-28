@@ -13,8 +13,12 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import com.aquaterra.model.Fish;
+import com.aquaterra.model.FishSpecies;
 
 public class Main extends Application {
+    private GameState gameState;
+    private Timer gameTimer;
 
     @Override
     public void start(Stage stage) {
@@ -35,6 +39,25 @@ public class Main extends Application {
         stage.setTitle("Aquaterra");
         stage.setScene(scene);
         stage.show();
+
+        gameState = new GameState();
+        gameTimer = new Timer(gameState);
+
+        Fish testFish = new Fish("test-1", FishSpecies.SHARK);
+
+        testFish.setHunger(10);
+
+        gameState.getInventory().addProduct(testFish);
+        gameState.getAquarium().addFish(testFish);
+
+        gameTimer.start();
+    }
+
+    @Override 
+    public void stop() {
+        if (gameTimer != null) {
+            gameTimer.stop();
+        }
     }
 
     public static void main(String[] args) {
