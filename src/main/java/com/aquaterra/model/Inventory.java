@@ -62,5 +62,7 @@ public class Inventory {
         }
     }
 
-
+    public boolean removeFish(Fish fish) {
+        return ownedFish.remove(fish);
+    }
 }

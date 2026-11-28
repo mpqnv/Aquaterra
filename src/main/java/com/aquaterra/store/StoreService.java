@@ -45,4 +45,8 @@ public class StoreService {
         return Collections.unmodifiableList(catalog);
     }
 
+    public boolean removeProduct(Product product) {
+        return catalog.remove(product);
+    }
+
 }
