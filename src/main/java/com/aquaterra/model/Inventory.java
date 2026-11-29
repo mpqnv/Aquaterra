@@ -7,6 +7,7 @@ import java.util.List;
 public class Inventory {
     private int fishFood;
     private final List<Fish> ownedFish;
+    private final List<Equipment> ownedEquipment = new ArrayList<>();
     private double money;
 
 
@@ -35,7 +36,37 @@ public class Inventory {
             ownedFish.add(fish);
             return true;
         }
+        if (product instanceof Equipment equipment) {
+            for (Equipment existing : ownedEquipment) {
+                if (existing.getId().equals(equipment.getId())) {
+                    return false;
+                }
+            }
+            ownedEquipment.add(equipment);
+            return true;
+        }
+        if (product instanceof FishFood food) {
+            fishFood += food.getQuantity();
+            return true;
+        }
         return false;
+    }
+
+    public List<Equipment> getOwnedEquipment() {
+        return Collections.unmodifiableList(ownedEquipment);
+    }
+
+    public boolean removeEquipment(Equipment equipment) {
+        return ownedEquipment.remove(equipment);
+    }
+
+    /** Uses one unit of fish food; returns false if none is left. */
+    public boolean useFishFood() {
+        if (fishFood <= 0) {
+            return false;
+        }
+        fishFood--;
+        return true;
     }
 
     public void addFishFood(int amount) {

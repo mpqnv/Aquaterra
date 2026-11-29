@@ -58,7 +58,7 @@ public class Fish extends Product {
 
     public void setHunger(double hunger) {
         // limit hunger to between 0 - 100
-        this.hunger = Math.max(0, Math.min(0, Math.min(100, hunger)));
+        this.hunger = Math.max(0, Math.min(100, hunger));
     }
 
 }
