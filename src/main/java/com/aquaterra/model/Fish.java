@@ -20,7 +20,7 @@ public class Fish extends Product {
         this.inAquarium = false;
         this.name = species.getSpeciesName();
         this.health = 100.0;
-        this.hunger = 0.0;
+        this.hunger = 100.0;
     }
 
     public FishSpecies getSpecies() {
@@ -38,7 +38,7 @@ public class Fish extends Product {
     public double getHunger() {
         return hunger;
     }
-
+    
     public boolean getInAquarium() {
         return inAquarium;
     }
@@ -52,15 +52,13 @@ public class Fish extends Product {
     }
 
     public void setHealth(double health) {
-        if (health <= 100 && health >= 0) {
-            this.health = health;
-        }
+        // limit health to between 0 - 100
+        this.health = Math.max(0, Math.min(100, health));
     }
 
     public void setHunger(double hunger) {
-        if (hunger > 0 || hunger < 100) {
-            this.hunger = hunger;
-        }
+        // limit hunger to between 0 - 100
+        this.hunger = Math.max(0, Math.min(100, hunger));
     }
 
 }

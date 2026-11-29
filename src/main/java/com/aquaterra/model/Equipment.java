@@ -44,7 +44,7 @@ public class Equipment extends Product {
         return name;
     }
 
-    public String getType() {
+    public String getExactType() {
         return type;
     }
 }

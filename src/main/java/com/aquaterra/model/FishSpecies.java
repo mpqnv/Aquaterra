@@ -1,20 +1,24 @@
 package com.aquaterra.model;
+import java.util.Optional;
+
+import static com.aquaterra.model.EquipmentTypes.*;
+
 
 public enum FishSpecies {
-    GOLDFISH("Goldfish", 10.0, "goldfish.png"),
-    SEAHORSE("Sea Horse", 5.0, "seahorse.gif"),
-    OCEANSUNFISH("Ocean Sunfish", 25.0, "oceansunfish.gif"),
-    YELLOWTANG("Yellow Tang", 3.0, "yellowtang.png"),
-    BETTA("Betta Fish", 7.0, "betta.png"),
-    OCTOPUS("Octopus", 60.0, "octopus.png"),
-    SHARK("Shark", 100.0, "shark.png"),
-    CLOWNFISH("Clownfish", 25.0, "clownfish.png");
+    GOLDFISH("Goldfish", 10.0, "goldfish.png",FILTER),
+    SEAHORSE("Sea Horse", 5.0, "seahorse.gif", AUTOFEEDER),
+    YELLOWTANG("Yellow Tang", 3.0, "yellowtang.png", LEDLIGHT),
+    BETTA("Betta Fish", 7.0, "betta.png", HEATER),
+    OCTOPUS("Octopus", 60.0, "octopus.png", THERMOMETER),
+    SHARK("Shark", 100.0, "shark.png", null),
+    CLOWNFISH("Clownfish", 25.0, "clownfish.png", WATERCONDITIONER);
 
     private final String speciesName;
     private final double price;
     private final String avatarPath;
+    private final EquipmentTypes equipment;
 
-    FishSpecies(String speciesName, double price, String avatarPath) {
+    FishSpecies(String speciesName, double price, String avatarPath, EquipmentTypes equipment) {
         if (speciesName == null || speciesName.isBlank()) {
             throw new IllegalArgumentException("Species name cannot be blank");
         }
@@ -27,15 +31,17 @@ public enum FishSpecies {
         this.speciesName = speciesName;
         this.price = price;
         this.avatarPath = avatarPath;
+        this.equipment = equipment;
     }
 
     public String getSpeciesName() {
         return speciesName;
     }
 
-    public double getPrice() {
-        return price;
-    }
+    public Optional<EquipmentTypes> getReqEquipment(){ return Optional.ofNullable(equipment);}
+
+    public double getPrice() { return price;}
+
 
     public String getAvatarPath() {
         return avatarPath;

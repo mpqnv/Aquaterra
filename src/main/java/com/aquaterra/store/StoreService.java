@@ -33,6 +33,10 @@ public class StoreService {
         for (int i = 0; i < 3; i++) {
             catalog.add(FishFactory.createRandomFish());
         }
+        for (int i = 0; i < 2; i++) {
+            catalog.add(EquipmentFactory.createRandomEquipment());
+        }
+        catalog.add(FishFoodFactory.createFishFood());
     }
 
     public void resetStore() {
@@ -46,6 +50,10 @@ public class StoreService {
      */
     public List<Product> getAvailableProducts() {
         return Collections.unmodifiableList(catalog);
+    }
+
+    public boolean removeProduct(Product product) {
+        return catalog.remove(product);
     }
 
 }
