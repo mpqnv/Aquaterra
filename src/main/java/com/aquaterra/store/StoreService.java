@@ -22,10 +22,10 @@ public class StoreService {
             return null;
         }
         if (!inventory.addProduct(product)) {
-            return null;
+            return null; // if the item isn't added then they shouldn't be charged
         }
         inventory.setMoney(inventory.getMoney() - product.getPrice());
-        catalog.remove(product);
+        catalog.remove(product); // if a fish or equipment is bought, it shouldn't be able to be bought twice
         return product;
     }
 
@@ -40,7 +40,7 @@ public class StoreService {
     }
 
     public void resetStore() {
-        List<Product> newCatalog =  new ArrayList<>();
+        List<Product> newCatalog = new ArrayList<>();
         catalog = newCatalog;
         populate();
     }
