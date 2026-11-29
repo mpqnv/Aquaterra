@@ -21,8 +21,11 @@ public class StoreService {
         if (inventory.getMoney() < product.getPrice()) {
             return null;
         }
-        inventory.addProduct(product);
+        if (!inventory.addProduct(product)) {
+            return null;
+        }
         inventory.setMoney(inventory.getMoney() - product.getPrice());
+        catalog.remove(product);
         return product;
     }
 
@@ -30,6 +33,10 @@ public class StoreService {
         for (int i = 0; i < 3; i++) {
             catalog.add(FishFactory.createRandomFish());
         }
+        for (int i = 0; i < 2; i++) {
+            catalog.add(EquipmentFactory.createRandomEquipment());
+        }
+        catalog.add(FishFoodFactory.createFishFood());
     }
 
     public void resetStore() {
