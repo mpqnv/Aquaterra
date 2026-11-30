@@ -39,6 +39,7 @@ public class Aquarium {
         newFish.setInAquarium(true);
         return true;
     }
+
     public boolean removeFish(Fish existingFish) {
         if (!fish.remove(existingFish)) {
             return false;
@@ -46,10 +47,19 @@ public class Aquarium {
         existingFish.setInAquarium(false);
         return true;
     }
+
     public void addEquipment(EquipmentTypes newEquipment) {
+        equipmentList.removeIf(e -> e.getSlot() == newEquipment.getSlot());
         equipmentList.add(newEquipment);
     }
+
     public boolean checkForEquipment(EquipmentTypes equipment) {
-        return equipmentList.contains(equipment);
+        for (EquipmentTypes installed : equipmentList) {
+            if (installed.getSlot() == equipment.getSlot()
+                    && installed.getTier() >= equipment.getTier()) {
+                return true;
+            }
+        }
+        return false;
     }
 }
