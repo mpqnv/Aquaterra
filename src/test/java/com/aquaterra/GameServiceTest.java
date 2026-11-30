@@ -60,10 +60,10 @@ class GameServiceTest {
 
     @Test
     void placeEquipmentInstallsAndConsumesItem() {
-        Equipment filter = EquipmentFactory.createEquipment(EquipmentTypes.FILTER);
+        Equipment filter = EquipmentFactory.createEquipment(EquipmentTypes.BASIC_FILTER);
         assertTrue(state.getInventory().addProduct(filter));
         assertTrue(service.placeEquipment(filter).success());
-        assertTrue(state.getAquarium().checkForEquipment(EquipmentTypes.FILTER));
+        assertTrue(state.getAquarium().checkForEquipment(EquipmentTypes.BASIC_FILTER));
         assertFalse(state.getInventory().getOwnedEquipment().contains(filter));
     }
 

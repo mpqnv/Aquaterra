@@ -16,9 +16,6 @@ public class Timer {
     private static final int STARVATION_INTERVAL = 5;
     private static final int STARVATION_DAMAGE = 10;
 
-    private static final int EQUIPMENT_INTERVAL = 10;
-    private static final int EQUIPMENT_DAMAGE = 5; 
-
     private final GameState gameState;
     private final Timeline timeline;
 
@@ -27,7 +24,6 @@ public class Timer {
     private final class FishTimer {
         int hungerSec;
         int starveSec;
-        int equipSec;
     }
 
     public Timer(GameState gameState) {
@@ -56,7 +52,6 @@ public class Timer {
             if (fish.getHealth() > 0) {
                 updateStarvation(fish, timer);
                 updateHunger(fish, timer);
-                updateEquipment(fish, timer);
             }
 
             if (fish.getHealth() <= 0) {
@@ -85,28 +80,8 @@ public class Timer {
 
                 timer.starveSec = 0;
             }
-        }
-        else {
+        } else {
             timer.starveSec = 0;
-        }
-    }
-
-    private void updateEquipment(Fish fish, FishTimer timer) {
-        boolean missingEquip = fish.getSpecies()
-            .getReqEquipment()
-            .map(equipment -> !gameState.getAquarium().checkForEquipment(equipment))
-            .orElse(false);
-
-        if (missingEquip) {
-            timer.equipSec++;
-            
-            if (timer.equipSec >= EQUIPMENT_INTERVAL) {
-                fish.setHealth(fish.getHealth() - EQUIPMENT_DAMAGE);
-                timer.equipSec = 0;
-            }
-        }
-        else { 
-            timer.equipSec = 0;
         }
     }
 }

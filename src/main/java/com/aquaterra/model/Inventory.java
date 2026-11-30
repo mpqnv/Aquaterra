@@ -10,7 +10,6 @@ public class Inventory {
     private final List<Equipment> ownedEquipment = new ArrayList<>();
     private double money;
 
-
     public Inventory(int startingMoney, int startingFishFood) {
         if (startingMoney < 0) {
             throw new IllegalArgumentException("Money cannot be negative");
@@ -41,7 +40,13 @@ public class Inventory {
                 if (existing.getId().equals(equipment.getId())) {
                     return false;
                 }
+                // reject if you already own this tier or better in the same slot
+                if (existing.getSlot() == equipment.getSlot()
+                        && existing.getTier() >= equipment.getTier()) {
+                    return false;
+                }
             }
+            ownedEquipment.removeIf(e -> e.getSlot() == equipment.getSlot());
             ownedEquipment.add(equipment);
             return true;
         }
@@ -56,11 +61,19 @@ public class Inventory {
         return Collections.unmodifiableList(ownedEquipment);
     }
 
+    public EquipmentTypes getInstalled(EquipmentTypes.Slot slot) {
+        for (Equipment e : ownedEquipment) {
+            if (e.getSlot() == slot) {
+                return e.getEquipmentType();
+            }
+        }
+        return null;
+    }
+
     public boolean removeEquipment(Equipment equipment) {
         return ownedEquipment.remove(equipment);
     }
 
-    /** Uses one unit of fish food; returns false if none is left. */
     public boolean useFishFood() {
         if (fishFood <= 0) {
             return false;

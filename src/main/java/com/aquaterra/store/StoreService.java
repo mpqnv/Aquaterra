@@ -11,7 +11,7 @@ public class StoreService {
     private List<Product> catalog = new ArrayList<>();
 
     public StoreService() {
-        populate();
+        populate(null);
     }
 
     public Product buyProduct(Inventory inventory, Product product) {
@@ -25,24 +25,55 @@ public class StoreService {
             return null; // if the item isn't added then they shouldn't be charged
         }
         inventory.setMoney(inventory.getMoney() - product.getPrice());
-        catalog.remove(product); // if a fish or equipment is bought, it shouldn't be able to be bought twice
+        if (!(product instanceof FishFood)) {
+            catalog.remove(product); // if a fish or equipment is bought, it shouldn't be able to be bought twice
+        }
+        if (product instanceof Equipment eq) {
+            EquipmentTypes next = eq.getEquipmentType().getNextTier();
+            if (next != null) {
+                addToCatalog(EquipmentFactory.createEquipment(next));
+            }
+        }
         return product;
     }
 
-    private void populate() {
+    private void populate(Inventory inventory) {
         for (int i = 0; i < 3; i++) {
-            catalog.add(FishFactory.createRandomFish());
+            addToCatalog(FishFactory.createRandomFish());
         }
-        for (int i = 0; i < 2; i++) {
-            catalog.add(EquipmentFactory.createRandomEquipment());
+        for (EquipmentTypes.Slot slot : EquipmentTypes.Slot.values()) {
+            EquipmentTypes next = nextTierFor(slot, inventory);
+            if (next != null) {
+                addToCatalog(EquipmentFactory.createEquipment(next));
+            }
         }
-        catalog.add(FishFoodFactory.createFishFood());
+        addToCatalog(FishFoodFactory.createFishFood());
     }
 
-    public void resetStore() {
-        List<Product> newCatalog = new ArrayList<>();
-        catalog = newCatalog;
-        populate();
+    private EquipmentTypes nextTierFor(EquipmentTypes.Slot slot, Inventory inventory) {
+        EquipmentTypes current = (inventory == null) ? null : inventory.getInstalled(slot);
+        return (current == null) ? EquipmentTypes.find(slot, 1) : current.getNextTier();
+    }
+
+    private boolean addToCatalog(Product product) {
+        for (Product existing : catalog) {
+            if (existing.getId().equals(product.getId())) {
+                return false;
+            }
+            if (existing instanceof Equipment e1 && product instanceof Equipment e2
+                    && e1.getEquipmentType() == e2.getEquipmentType()) {
+                return false;
+            }
+            if (existing instanceof FishFood && product instanceof FishFood) {
+                return false; // only one fish food listing at a time
+            }
+        }
+        return catalog.add(product);
+    }
+
+    public void resetStore(Inventory inventory) {
+        catalog = new ArrayList<>();
+        populate(inventory);
     }
 
     /**

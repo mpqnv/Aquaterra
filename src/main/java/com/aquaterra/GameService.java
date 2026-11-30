@@ -105,7 +105,7 @@ public class GameService {
     }
 
     public Result resetStore() {
-        state.getStore().resetStore();
+        state.getStore().resetStore(state.getInventory());
         return Result.ok("Store restocked.");
     }
 }
