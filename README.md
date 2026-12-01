@@ -1,3 +1,3 @@
 # Aquaterra
 
-## Command to run java fx: $ ./mvn javafx:run  
+## Command to run java fx: $ ./mvnw javafx:run  
