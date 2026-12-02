@@ -9,12 +9,8 @@ public class Aquarium {
     private final List<Fish> fish = new ArrayList<>();
     private final List<EquipmentTypes> equipmentList = new ArrayList<>();
 
-    public Aquarium(int capacity) {
-        if (capacity < 1) {
-            throw new IllegalArgumentException("Capacity must be positive");
-        }
-        this.capacity = capacity;
-
+    public Aquarium() {
+        capacity = 6;
     }
 
     public int getCapacity() {
@@ -45,6 +41,7 @@ public class Aquarium {
             return false;
         }
         existingFish.setInAquarium(false);
+
         return true;
     }
 
