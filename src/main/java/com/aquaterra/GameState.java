@@ -8,7 +8,7 @@ import com.aquaterra.model.Fish;
 /** Holds the shared game objects so every screen uses the same instances. */
 public class GameState {
     private final Inventory inventory = new Inventory(100, 5);
-    private final Aquarium aquarium = new Aquarium(8);
+    private final Aquarium aquarium = new Aquarium();
     private final StoreService store = new StoreService();
 
     public Inventory getInventory() {
