@@ -148,11 +148,11 @@ public class Main extends Application {
 
         ColorAdjust buttonTint = new ColorAdjust();
         buttonTint.setHue(-0.08);
-        buttonTint.setBrightness(-0.25);
+        buttonTint.setBrightness(-0.2);
 
         ColorAdjust hover = new ColorAdjust();
-        hover.setHue(-0.20);
-        hover.setSaturation(0.15);
+        buttonTint.setHue(-0.08);
+        hover.setBrightness(0);
 
         Button button = new Button();
         button.setGraphic(icon);
