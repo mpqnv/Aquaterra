@@ -1,5 +1,6 @@
 package com.aquaterra;
 
+import com.aquaterra.ui.FishGridPane;
 import com.aquaterra.model.Fish;
 import com.aquaterra.model.FishSpecies;
 import javafx.application.Application;
@@ -29,6 +30,10 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) {
+
+        gameState = new GameState();
+        gameTimer = new Timer(gameState);
+
         playBootupSound();
         playWaterSound();
 
@@ -57,7 +62,10 @@ public class Main extends Application {
         frameOverlay.setFitHeight(frameHeight);
         frameOverlay.setMouseTransparent(true);
 
-        StackPane tankContainer = new StackPane(fishGifView, frameOverlay);
+        FishGridPane fishGrid = new FishGridPane(gameState);
+        fishGrid.setMaxSize(innerWidth, innerHeight);
+
+        StackPane tankContainer = new StackPane(fishGifView, fishGrid, frameOverlay);
         tankContainer.setMaxSize(frameWidth, frameHeight);
         tankContainer.setStyle("-fx-background-color: transparent;");
 
@@ -94,9 +102,6 @@ public class Main extends Application {
         stage.setFullScreen(true);
         stage.setScene(scene);
         stage.show();
-
-        gameState = new GameState();
-        gameTimer = new Timer(gameState);
 
         Fish testFish = new Fish("test-1", FishSpecies.SHARK);
         testFish.setHunger(10);
@@ -163,8 +168,7 @@ public class Main extends Application {
         button.setStyle(
                 "-fx-background-color: transparent;" +
                         "-fx-padding: 0;" +
-                        "-fx-cursor: hand;"
-        );
+                        "-fx-cursor: hand;");
 
         button.setOnMouseEntered(e -> icon.setEffect(hover));
         button.setOnMouseExited(e -> icon.setEffect(buttonTint));
