@@ -2,6 +2,7 @@ package com.aquaterra;
 
 import com.aquaterra.ui.FishGridPane;
 import com.aquaterra.model.Fish;
+import com.aquaterra.model.FishFactory;
 import com.aquaterra.model.FishSpecies;
 import javafx.application.Application;
 import javafx.geometry.Insets;
@@ -103,13 +104,18 @@ public class Main extends Application {
         stage.setScene(scene);
         stage.show();
 
-        Fish testFish = new Fish("test-1", FishSpecies.SHARK);
-        testFish.setHunger(10);
-
-        gameState.getInventory().addProduct(testFish);
-        gameState.getAquarium().addFish(testFish);
+        addTestFish(3);
 
         gameTimer.start();
+    }
+
+    private void addTestFish(int count) {
+        for (int i = 0; i < count; i++) {
+            Fish fish = FishFactory.createRandomFish();
+            fish.setHunger(100);
+            gameState.getInventory().addProduct(fish);
+            gameState.getAquarium().addFish(fish);
+        }
     }
 
     private void playWaterSound() {
