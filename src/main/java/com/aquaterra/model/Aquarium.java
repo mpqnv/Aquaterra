@@ -59,4 +59,9 @@ public class Aquarium {
         }
         return false;
     }
+
+    public List<EquipmentTypes> getInstalledEquipment() {
+        // returns an unmodifiable shallow copy of equipmentList
+        return List.copyOf(equipmentList);
+    }
 }
