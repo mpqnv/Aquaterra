@@ -11,7 +11,10 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
-/** Lists everything the player owns, with actions to place, install or sell. */
+/**
+ *
+ *
+ * **/
 public class InventoryView extends Page {
     private final GameService service;
     private final GameState state;

@@ -20,7 +20,14 @@ import javafx.util.Duration;
 
 import java.net.URL;
 
-/** Shows the tank with its fish, plus a small bar for feeding them. */
+/**
+ * Screen view that renders the aquarium tank, displays owned fish, and provides buttons for feeding fish.
+ *
+ * Extends Page.java and places a layered tank display, feeding bar, and status in the center region while inheriting bottom navigation support.
+ *
+ * Uses GameService to feed a selected fish and read status messages, while reading GameState for aquarium fish, tank capacity, coins, and fish food counts.
+ */
+
 public class AquariumView extends Page {
     private static final double FRAME_WIDTH = 1050;
     private static final double FRAME_HEIGHT = 675;
