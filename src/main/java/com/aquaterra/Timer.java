@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Advances aquarium fish hunger and health over time and removes fish that die.
+ * Advances aquarium fish hunger, health, and income over time, and removes fish that die.
  */
 public class Timer {
     private static final int HUNGER_INTERVAL = 15;
@@ -19,15 +19,19 @@ public class Timer {
     private static final int STARVATION_INTERVAL = 5;
     private static final int STARVATION_DAMAGE = 10;
 
+    private static final int INCOME_INTERVAL = 60;
+    private static final double INCOME_PRICE_MULTIPLIER = 0.5;
+
     private final GameState gameState;
     private final Timeline timeline;
 
     private final Map<Fish, FishTimer> fishTimers = new HashMap<>();
 
-    /** Tracks elapsed hunger and starvation time for one fish. */
+    /** Tracks elapsed hunger, starvation, and income time for one fish. */
     private final class FishTimer {
         int hungerSec;
         int starveSec;
+        int incomeSec;
     }
 
     public Timer(GameState gameState) {
@@ -56,6 +60,9 @@ public class Timer {
             if (fish.getHealth() > 0) {
                 updateStarvation(fish, timer);
                 updateHunger(fish, timer);
+                if (fish.getHealth() > 0) {
+                    updateIncome(fish, timer);
+                }
             }
 
             if (fish.getHealth() <= 0) {
@@ -72,6 +79,16 @@ public class Timer {
             fish.setHunger(fish.getHunger() - HUNGER_LOSS);
 
             timer.hungerSec = 0;
+        }
+    }
+
+    private void updateIncome(Fish fish, FishTimer timer) {
+        timer.incomeSec++;
+
+        if (timer.incomeSec >= INCOME_INTERVAL) {
+            // generates money proportionate to purchase price
+            gameState.getInventory().addMoney(fish.getPrice() * INCOME_PRICE_MULTIPLIER);
+            timer.incomeSec -= INCOME_INTERVAL;
         }
     }
 

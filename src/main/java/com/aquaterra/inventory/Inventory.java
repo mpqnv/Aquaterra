@@ -117,6 +117,12 @@ public class Inventory {
         }
     }
 
+    public void addMoney(double amount) {
+        if (amount >= 0) {
+            this.money += amount;
+        }
+    }
+
     public boolean removeFish(Fish fish) {
         return ownedFish.remove(fish);
     }
