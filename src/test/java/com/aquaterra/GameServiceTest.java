@@ -3,6 +3,8 @@ package com.aquaterra;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.aquaterra.model.*;
+import com.aquaterra.store.StoreService;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -20,6 +22,16 @@ class GameServiceTest {
     private Fish storeFish() {
         return (Fish) state.getStore().getAvailableProducts().stream()
                 .filter(p -> p instanceof Fish).findFirst().orElseThrow();
+    }
+
+    @Test
+    void storeRestocksWhenCountdownReachesZero() {
+        Fish fish = storeFish();
+        for (int i = 0; i < StoreService.RESTOCK_INTERVAL; i++) {
+            state.getStore().tick(state.getInventory());
+        }
+        assertFalse(state.getStore().getAvailableProducts().contains(fish));
+        assertEquals(StoreService.RESTOCK_INTERVAL, state.getStore().getSecondsUntilRestock());
     }
 
     @Test

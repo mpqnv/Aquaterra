@@ -72,6 +72,7 @@ public class Timer {
             }
         }
         updateIncome();
+        gameState.getStore().tick(gameState.getInventory());
     }
 
     private void updateIncome() {
