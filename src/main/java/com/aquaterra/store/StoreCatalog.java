@@ -1,14 +1,15 @@
 package com.aquaterra.store;
 
-import com.aquaterra.model.Aquarium;
-import com.aquaterra.model.Equipment;
-import com.aquaterra.model.EquipmentFactory;
-import com.aquaterra.model.EquipmentTypes;
-import com.aquaterra.model.Fish;
-import com.aquaterra.model.FishSpecies;
+import com.aquaterra.equipment.Equipment;
+import com.aquaterra.equipment.EquipmentFactory;
+import com.aquaterra.equipment.EquipmentTypes;
+import com.aquaterra.fish.Fish;
+import com.aquaterra.fish.FishSpecies;
 
+/** Builds a small fixed Store containing sample fish and equipment. */
 public class StoreCatalog {
 
+    /** Creates a store with a goldfish and a basic filter. */
     public static Store createDefaultStore() {
         Store store = new Store();
 

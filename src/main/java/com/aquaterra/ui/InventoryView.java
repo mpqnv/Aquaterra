@@ -2,8 +2,8 @@ package com.aquaterra.ui;
 
 import com.aquaterra.GameService;
 import com.aquaterra.GameState;
-import com.aquaterra.model.Equipment;
-import com.aquaterra.model.Fish;
+import com.aquaterra.equipment.Equipment;
+import com.aquaterra.fish.Fish;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;

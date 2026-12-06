@@ -1,11 +1,24 @@
 package com.aquaterra.store;
 
-import com.aquaterra.model.*;
+import com.aquaterra.equipment.Equipment;
+import com.aquaterra.equipment.EquipmentFactory;
+import com.aquaterra.equipment.EquipmentTypes;
+import com.aquaterra.fish.FishFactory;
+import com.aquaterra.food.FishFood;
+import com.aquaterra.food.FishFoodFactory;
+import com.aquaterra.inventory.Inventory;
+import com.aquaterra.product.Product;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Manages the active shop catalog and coordinates purchases with inventory.
+ *
+ * Fish and equipment listings are single-purchase items.
+ * While fish food remains available and equipment purchases can unlock the next tier.
+ */
 public class StoreService {
 
     private List<Product> catalog = new ArrayList<>();

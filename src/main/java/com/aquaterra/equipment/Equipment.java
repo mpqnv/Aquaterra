@@ -1,5 +1,8 @@
-package com.aquaterra.model;
+package com.aquaterra.equipment;
 
+import com.aquaterra.product.Product;
+
+/** A purchasable product that represents one specific equipment type. */
 public class Equipment extends Product {
     private final EquipmentTypes equipmentType;
 

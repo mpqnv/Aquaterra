@@ -2,7 +2,7 @@ package com.aquaterra.ui;
 
 import com.aquaterra.GameService;
 import com.aquaterra.GameState;
-import com.aquaterra.model.Fish;
+import com.aquaterra.fish.Fish;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.geometry.Insets;

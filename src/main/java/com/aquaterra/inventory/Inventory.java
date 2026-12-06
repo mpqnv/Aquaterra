@@ -1,9 +1,20 @@
-package com.aquaterra.model;
+package com.aquaterra.inventory;
 
+import com.aquaterra.equipment.Equipment;
+import com.aquaterra.equipment.EquipmentTypes;
+import com.aquaterra.fish.Fish;
+import com.aquaterra.food.FishFood;
+import com.aquaterra.product.Product;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Stores the player's money, food supply, owned fish, and owned equipment.
+ *
+ * Fish may remain owned while also being placed in an aquarium.
+ * Installed equipment is removed from this inventory when the game service installs it.
+ */
 public class Inventory {
     private int fishFood;
     private final List<Fish> ownedFish;

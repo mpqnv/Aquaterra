@@ -1,9 +1,9 @@
 package com.aquaterra;
 
-import com.aquaterra.model.Aquarium;
-import com.aquaterra.model.Inventory;
+import com.aquaterra.aquarium.Aquarium;
+import com.aquaterra.inventory.Inventory;
 import com.aquaterra.store.StoreService;
-import com.aquaterra.model.Fish;
+import com.aquaterra.fish.Fish;
 
 /** Holds the shared game objects so every screen uses the same instances. */
 public class GameState {

@@ -1,13 +1,14 @@
 package com.aquaterra;
 
-import com.aquaterra.model.Fish;
-import com.aquaterra.model.FishFactory;
+import com.aquaterra.fish.Fish;
+import com.aquaterra.fish.FishFactory;
 import com.aquaterra.ui.SceneNavigator;
 import com.aquaterra.ui.Theme;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+/** Starts the JavaFX application and wires together shared game services and screens. */
 public class Main extends Application {
     private GameState gameState;
     private Timer gameTimer;

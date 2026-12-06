@@ -1,5 +1,8 @@
-package com.aquaterra.model;
+package com.aquaterra.food;
 
+import com.aquaterra.product.Product;
+
+/** A purchasable product that adds a fixed quantity of food to inventory. */
 public class FishFood extends Product {
     private final int quantity;
 

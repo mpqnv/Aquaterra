@@ -1,5 +1,12 @@
-package com.aquaterra.model;
+package com.aquaterra.fish;
 
+import com.aquaterra.product.Product;
+
+/**
+ * A purchasable fish with a species and mutable care state.
+ *
+ * The same fish instance can be held by the player's inventory while placed in the Aquarium.
+ */
 public class Fish extends Product {
     private FishSpecies species;
     private String name;

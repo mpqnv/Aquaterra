@@ -1,5 +1,8 @@
-package com.aquaterra.model;
+package com.aquaterra.equipment;
 
+/**
+ * Equipment definitions, including their aquarium slot, upgrade tier, price, and image resource.
+ */
 public enum EquipmentTypes {
     BASIC_FILTER("Basic Filter", Slot.FILTER, 1, 15.0, "filter1.png"),
     COOLER_FILTER("Cooler Filter", Slot.FILTER, 2, 40.0, "filter2.png"),
@@ -12,6 +15,7 @@ public enum EquipmentTypes {
     WATERCONDITIONER("Water Conditioner", Slot.CONDITIONER, 1, 8.0, "conditioner.png"),
     THERMOMETER("Thermometer", Slot.THERMOMETER, 1, 6.0, "thermometer.png");
 
+    /** The aquarium position occupied by an equipment type. */
     public enum Slot {
         FILTER, HEATER, AIRPUMP, AUTOFEEDER, LIGHT, CONDITIONER, THERMOMETER
     }

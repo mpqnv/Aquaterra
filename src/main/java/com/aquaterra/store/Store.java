@@ -1,9 +1,10 @@
 package com.aquaterra.store;
 
-import com.aquaterra.model.Product;
+import com.aquaterra.product.Product;
 
 import java.util.ArrayList;
 
+/** A simple product collection that rejects duplicate product IDs. */
 public class Store {
     private ArrayList<Product> products = new ArrayList<>();
 

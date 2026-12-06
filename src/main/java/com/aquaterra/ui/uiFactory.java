@@ -3,6 +3,7 @@ package com.aquaterra.ui;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
+/** Creates commonly styled buttons and labels used by the game screens. */
 public class uiFactory {
     public static Button button(String text, Runnable action) {
         Button button = new Button(text);

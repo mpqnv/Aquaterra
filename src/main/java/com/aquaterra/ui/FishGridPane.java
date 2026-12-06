@@ -1,7 +1,7 @@
 package com.aquaterra.ui;
 
 import com.aquaterra.GameState;
-import com.aquaterra.model.Fish;
+import com.aquaterra.fish.Fish;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.geometry.Insets;
@@ -20,13 +20,10 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Lays out the fish in the aquarium in a grid, filling left to right, top to
- * bottom.
+ * Lays out the fish in the aquarium in a grid, filling left to right, top to bottom.
  *
- * There are never gaps: the grid is rebuilt from the aquarium's fish list, and
- * the
- * list shifts down when a fish is removed, so everyone moves up into the empty
- * spot.
+ * There are never gaps: the grid is rebuilt from the aquarium's fish list, and the
+ * list shifts down when a fish is removed, so everyone moves up into the empty spot.
  */
 public class FishGridPane extends GridPane {
     public static final int FISH_PER_ROW = 3;

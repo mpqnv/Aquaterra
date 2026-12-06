@@ -2,7 +2,11 @@ package com.aquaterra;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.aquaterra.model.*;
+import com.aquaterra.equipment.Equipment;
+import com.aquaterra.equipment.EquipmentFactory;
+import com.aquaterra.equipment.EquipmentTypes;
+import com.aquaterra.fish.Fish;
+import com.aquaterra.fish.FishSpecies;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

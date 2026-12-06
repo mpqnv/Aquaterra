@@ -1,6 +1,6 @@
 package com.aquaterra;
 
-import com.aquaterra.model.Fish;
+import com.aquaterra.fish.Fish;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
@@ -9,6 +9,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Advances aquarium fish hunger and health over time and removes fish that die.
+ */
 public class Timer {
     private static final int HUNGER_INTERVAL = 15;
     private static final int HUNGER_LOSS = 10;
@@ -21,6 +24,7 @@ public class Timer {
 
     private final Map<Fish, FishTimer> fishTimers = new HashMap<>();
 
+    /** Tracks elapsed hunger and starvation time for one fish. */
     private final class FishTimer {
         int hungerSec;
         int starveSec;

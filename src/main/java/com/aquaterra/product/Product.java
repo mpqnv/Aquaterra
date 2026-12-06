@@ -1,5 +1,9 @@
-package com.aquaterra.model;
+package com.aquaterra.product;
 
+/**
+ * Base type for items that can appear in the store and be purchased.
+ * Each product has an immutable identifier and price.
+ */
 public abstract class Product {
     private final String id;
     private final double price;

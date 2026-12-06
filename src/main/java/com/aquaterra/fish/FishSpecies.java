@@ -1,9 +1,11 @@
-package com.aquaterra.model;
+package com.aquaterra.fish;
 
+import com.aquaterra.equipment.EquipmentTypes;
 import java.util.Optional;
 
-import static com.aquaterra.model.EquipmentTypes.*;
+import static com.aquaterra.equipment.EquipmentTypes.*;
 
+/** Defines fish species and their display, price, and optional equipment data. */
 public enum FishSpecies {
     // CHANGED: every entry gets a 4th argument, the equipment the species needs
     GOLDFISH("Goldfish", 10.0, "goldfish.png", BASIC_FILTER),

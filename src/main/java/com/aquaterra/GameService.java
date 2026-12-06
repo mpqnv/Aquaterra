@@ -1,9 +1,9 @@
 package com.aquaterra;
 
-import com.aquaterra.model.Equipment;
-import com.aquaterra.model.Fish;
-import com.aquaterra.model.Inventory;
-import com.aquaterra.model.Product;
+import com.aquaterra.equipment.Equipment;
+import com.aquaterra.fish.Fish;
+import com.aquaterra.inventory.Inventory;
+import com.aquaterra.product.Product;
 
 /**
  * Single entry point for every player action. UI code calls these methods
@@ -13,6 +13,12 @@ public class GameService {
     public static final double FEED_AMOUNT = 20;
     public static final double SELL_RATIO = 0.5;
 
+    /**
+     * Outcome of a game action, with a user-facing explanation of its result.
+     *
+     * @param success whether the requested action completed
+     * @param message text suitable for showing to the player
+     */
     public record Result(boolean success, String message) {
         static Result ok(String message) {
             return new Result(true, message);

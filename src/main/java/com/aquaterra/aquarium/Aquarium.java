@@ -1,9 +1,17 @@
-package com.aquaterra.model;
+package com.aquaterra.aquarium;
 
+import com.aquaterra.equipment.EquipmentTypes;
+import com.aquaterra.fish.Fish;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Holds the fish and installed equipment for one aquarium.
+ *
+ * Fish membership is reflected in each fish's inAquarium flag.
+ * Equipment is tracked by type, with at most one installed item per slot.
+ */
 public class Aquarium {
     private final int capacity;
     private final List<Fish> fish = new ArrayList<>();

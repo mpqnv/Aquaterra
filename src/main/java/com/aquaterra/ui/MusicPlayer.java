@@ -14,6 +14,7 @@ import javafx.scene.media.MediaPlayer;
 
 import java.net.URL;
 
+/** JavaFX music controls backed by a looping media player. */
 public class MusicPlayer extends VBox{
     private MediaPlayer player;
     public MusicPlayer(Runnable closeAction) {

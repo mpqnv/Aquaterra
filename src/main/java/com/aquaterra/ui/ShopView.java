@@ -2,10 +2,10 @@ package com.aquaterra.ui;
 
 import com.aquaterra.GameService;
 import com.aquaterra.GameState;
-import com.aquaterra.model.Equipment;
-import com.aquaterra.model.Fish;
-import com.aquaterra.model.FishFood;
-import com.aquaterra.model.Product;
+import com.aquaterra.equipment.Equipment;
+import com.aquaterra.fish.Fish;
+import com.aquaterra.food.FishFood;
+import com.aquaterra.product.Product;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
