@@ -1,5 +1,7 @@
 package com.aquaterra.model;
 
+import java.util.EnumMap;
+import java.util.Map;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -8,6 +10,7 @@ public class Inventory {
     private int fishFood;
     private final List<Fish> ownedFish;
     private final List<Equipment> ownedEquipment = new ArrayList<>();
+    private final Map<EquipmentTypes.Slot, EquipmentTypes> bestOwned = new EnumMap<>(EquipmentTypes.Slot.class);
     private double money;
 
     public Inventory(int startingMoney, int startingFishFood) {
@@ -40,12 +43,12 @@ public class Inventory {
                 if (existing.getId().equals(equipment.getId())) {
                     return false;
                 }
-                // reject if you already own this tier or better in the same slot
-                if (existing.getSlot() == equipment.getSlot()
-                        && existing.getTier() >= equipment.getTier()) {
-                    return false;
-                }
             }
+            EquipmentTypes best = bestOwned.get(equipment.getSlot());
+            if (best != null && best.getTier() >= equipment.getTier()) {
+                return false; // already bought this tier or better
+            }
+            bestOwned.put(equipment.getSlot(), equipment.getEquipmentType());
             ownedEquipment.removeIf(e -> e.getSlot() == equipment.getSlot());
             ownedEquipment.add(equipment);
             return true;
@@ -62,12 +65,7 @@ public class Inventory {
     }
 
     public EquipmentTypes getInstalled(EquipmentTypes.Slot slot) {
-        for (Equipment e : ownedEquipment) {
-            if (e.getSlot() == slot) {
-                return e.getEquipmentType();
-            }
-        }
-        return null;
+        return bestOwned.get(slot);
     }
 
     public boolean removeEquipment(Equipment equipment) {

@@ -3,6 +3,8 @@ package com.aquaterra;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.aquaterra.model.*;
+import com.aquaterra.store.StoreService;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -20,6 +22,52 @@ class GameServiceTest {
     private Fish storeFish() {
         return (Fish) state.getStore().getAvailableProducts().stream()
                 .filter(p -> p instanceof Fish).findFirst().orElseThrow();
+    }
+
+    @Test
+    void storeRestocksWhenCountdownReachesZero() {
+        Fish fish = storeFish();
+        for (int i = 0; i < StoreService.RESTOCK_INTERVAL; i++) {
+            state.getStore().tick(state.getInventory());
+        }
+        assertFalse(state.getStore().getAvailableProducts().contains(fish));
+        assertEquals(StoreService.RESTOCK_INTERVAL, state.getStore().getSecondsUntilRestock());
+    }
+
+    @Test
+    void storeDoesNotReofferInstalledEquipmentAfterRestock() {
+        Equipment filter = (Equipment) state.getStore().getAvailableProducts().stream()
+                .filter(p -> p instanceof Equipment e && e.getEquipmentType() == EquipmentTypes.BASIC_FILTER)
+                .findFirst().orElseThrow();
+        assertTrue(service.buy(filter).success());
+        assertTrue(service.placeEquipment(filter).success());
+
+        service.resetStore();
+
+        assertTrue(state.getStore().getAvailableProducts().stream()
+                .noneMatch(p -> p instanceof Equipment e && e.getEquipmentType() == EquipmentTypes.BASIC_FILTER));
+    }
+
+    @Test
+    void feedingEarnsCoinsForHungerRestored() {
+        Fish fish = new Fish("f3", FishSpecies.GOLDFISH);
+        state.getInventory().addProduct(fish);
+        service.moveToAquarium(fish);
+        fish.setHunger(0);
+        double before = state.getInventory().getMoney();
+        service.feed(fish);
+        assertEquals(before + GameService.COINS_PER_FEED, state.getInventory().getMoney(), 0.001);
+    }
+
+    @Test
+    void feedingAlmostFullFishPaysProportionally() {
+        Fish fish = new Fish("f4", FishSpecies.GOLDFISH);
+        state.getInventory().addProduct(fish);
+        service.moveToAquarium(fish);
+        fish.setHunger(90); // only 10 can be restored, so half a full reward
+        double before = state.getInventory().getMoney();
+        service.feed(fish);
+        assertEquals(before + GameService.COINS_PER_FEED / 2, state.getInventory().getMoney(), 0.001);
     }
 
     @Test

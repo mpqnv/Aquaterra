@@ -8,11 +8,11 @@ public enum FishSpecies {
     // CHANGED: every entry gets a 4th argument, the equipment the species needs
     GOLDFISH("Goldfish", 10.0, "goldfish.png", BASIC_FILTER),
     SEAHORSE("Sea Horse", 5.0, "seahorse.gif", AUTOFEEDER),
-    YELLOWTANG("Yellow Tang", 3.0, "yellowtang.png", LEDLIGHT),
-    BETTA("Betta Fish", 7.0, "betta.png", BASIC_HEATER),
+    YELLOWTANG("Yellow Tang", 3.0, "yellowtang.gif", LEDLIGHT),
+    BETTA("Betta Fish", 7.0, "betta-fish.png", BASIC_HEATER),
     OCTOPUS("Octopus", 60.0, "octopus.png", THERMOMETER),
-    SHARK("Shark", 100.0, "shark.png", null),
-    CLOWNFISH("Clownfish", 25.0, "clownfish.png", WATERCONDITIONER);
+    SHARK("Shark", 100.0, "shark.gif", null),
+    CLOWNFISH("Clownfish", 25.0, "clownfish.gif", WATERCONDITIONER);
 
     private final String speciesName;
     private final double price;

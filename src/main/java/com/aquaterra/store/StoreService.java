@@ -7,11 +7,25 @@ import java.util.Collections;
 import java.util.List;
 
 public class StoreService {
+    // the shop restocks itself every RESTOCK_INTERVAL seconds
+    public static final int RESTOCK_INTERVAL = 10;
 
     private List<Product> catalog = new ArrayList<>();
+    private int secondsUntilRestock = RESTOCK_INTERVAL;
 
     public StoreService() {
         populate(null);
+    }
+
+    public void tick(Inventory inventory) {
+        secondsUntilRestock--;
+        if (secondsUntilRestock <= 0) {
+            resetStore(inventory);
+        }
+    }
+
+    public int getSecondsUntilRestock() {
+        return secondsUntilRestock;
     }
 
     public Product buyProduct(Inventory inventory, Product product) {
@@ -74,6 +88,7 @@ public class StoreService {
     public void resetStore(Inventory inventory) {
         catalog = new ArrayList<>();
         populate(inventory);
+        secondsUntilRestock = RESTOCK_INTERVAL;
     }
 
     /**

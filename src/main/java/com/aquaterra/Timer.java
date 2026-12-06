@@ -1,6 +1,8 @@
 package com.aquaterra;
 
 import com.aquaterra.model.Fish;
+import com.aquaterra.model.Inventory;
+
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
@@ -16,14 +18,23 @@ public class Timer {
     private static final int STARVATION_INTERVAL = 5;
     private static final int STARVATION_DAMAGE = 10;
 
+    // a fish missing the equipment its species needs to lose health over time
+    private static final int EQUIPMENT_INTERVAL = 10;
+    private static final int EQUIPMENT_DAMAGE = 5;
+
+    private static final int INCOME_INTERVAL = 60;
+    private static final double INCOME_PER_FISH = 2;
+
     private final GameState gameState;
     private final Timeline timeline;
 
     private final Map<Fish, FishTimer> fishTimers = new HashMap<>();
+    private int incomeSec; // The fish have one shared counter, not seperate per fish
 
     private final class FishTimer {
         int hungerSec;
         int starveSec;
+        int equipSec;
     }
 
     public Timer(GameState gameState) {
@@ -52,12 +63,29 @@ public class Timer {
             if (fish.getHealth() > 0) {
                 updateStarvation(fish, timer);
                 updateHunger(fish, timer);
+                updateEquipment(fish, timer);
             }
 
             if (fish.getHealth() <= 0) {
                 gameState.removeDeadFish(fish);
                 fishTimers.remove(fish);
             }
+        }
+        updateIncome();
+        gameState.getStore().tick(gameState.getInventory());
+    }
+
+    private void updateIncome() {
+        incomeSec++;
+        if (incomeSec < INCOME_INTERVAL) {
+            return;
+        }
+        incomeSec = 0;
+
+        int alive = gameState.getAquarium().getFish().size();
+        if (alive > 0) {
+            Inventory inventory = gameState.getInventory();
+            inventory.setMoney(inventory.getMoney() + alive * INCOME_PER_FISH);
         }
     }
 
@@ -82,6 +110,26 @@ public class Timer {
             }
         } else {
             timer.starveSec = 0;
+        }
+    }
+
+    // checkForEquipment accepts the required tier or better, so upgrades still
+    // count
+    private void updateEquipment(Fish fish, FishTimer timer) {
+        boolean missingEquip = fish.getSpecies()
+                .getReqEquipment()
+                .map(equipment -> !gameState.getAquarium().checkForEquipment(equipment))
+                .orElse(false);
+
+        if (missingEquip) {
+            timer.equipSec++;
+
+            if (timer.equipSec >= EQUIPMENT_INTERVAL) {
+                fish.setHealth(fish.getHealth() - EQUIPMENT_DAMAGE);
+                timer.equipSec = 0;
+            }
+        } else {
+            timer.equipSec = 0;
         }
     }
 }
