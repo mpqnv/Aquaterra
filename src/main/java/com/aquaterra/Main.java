@@ -1,29 +1,24 @@
 package com.aquaterra;
 
-import com.aquaterra.model.Fish;
-import com.aquaterra.model.FishFactory;
 import com.aquaterra.ui.SceneNavigator;
 import com.aquaterra.ui.Theme;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import java.io.IOException;
+import java.nio.file.Path;
 
 public class Main extends Application {
     private GameState gameState;
     private Timer gameTimer;
     private SceneNavigator navigator;
+    private final SaveService saveService = new SaveService(Path.of("save.json"));
 
     @Override
-    public void start(Stage stage) {
+    public void start(Stage stage) throws IOException {
         gameState = new GameState();
         gameTimer = new Timer(gameState);
         navigator = new SceneNavigator(new GameService(gameState));
-
-        for (int i = 0; i < 3; i++) {
-            Fish fish = FishFactory.createRandomFish();
-            gameState.getInventory().addProduct(fish);
-            gameState.getAquarium().addFish(fish);
-        }
 
         Scene scene = new Scene(navigator.getRoot(), 1280, 800);
         scene.getStylesheets().add(getClass().getResource(Theme.STYLESHEET).toExternalForm());
@@ -36,9 +31,13 @@ public class Main extends Application {
     }
 
     @Override
-    public void stop() {
+    public void stop() throws IOException{
         gameTimer.stop();
         navigator.dispose();
+
+        if (gameState != null) {
+            saveService.save(gameState);
+        }
     }
 
     public static void main(String[] args) {

@@ -228,4 +228,13 @@ public class SaveService {
         // return the fully constructed GameState
         return state;
     }
+
+    // decides whether they want to start a new game or continue an old one
+    public GameState loadOrNew() throws IOException {
+        if (Files.notExists(savePath)) {
+            return new GameState();
+        }
+
+        return load();
+    }
 }
