@@ -12,6 +12,7 @@ import com.aquaterra.model.Product;
 public class GameService {
     public static final double FEED_AMOUNT = 20;
     public static final double SELL_RATIO = 0.5;
+    public static final double COINS_PER_FEED = 2;
 
     public record Result(boolean success, String message) {
         static Result ok(String message) {
@@ -88,8 +89,15 @@ public class GameService {
         if (!state.getInventory().useFishFood()) {
             return Result.fail("No fish food left.");
         }
-        fish.setHunger(fish.getHunger() + FEED_AMOUNT);
-        return Result.ok("Fed " + fish.getName() + ".");
+        double before = fish.getHunger();
+        fish.setHunger(before + FEED_AMOUNT);
+        double restored = fish.getHunger() - before;
+
+        double reward = COINS_PER_FEED * restored / FEED_AMOUNT;
+        Inventory inventory = state.getInventory();
+        inventory.setMoney(inventory.getMoney() + reward);
+
+        return Result.ok(String.format("Fed %s. +%.1f coins.", fish.getName(), reward));
     }
 
     public Result sellFish(Fish fish) {
