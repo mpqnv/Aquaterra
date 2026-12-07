@@ -88,7 +88,7 @@ Each fish species requires one piece of equipment to stay healthy. A fish withou
 
 | Species | Coin value | Required equipment |
 |---------|-----------:|--------------------|
-| Betta Fish | 7 | Water Heater |
+| Betta Fish | 5 | Water Heater |
 | Goldfish | 10 | Basic Filter |
 | Clownfish | 25 | Water Conditioner |
 | Yellow Tang | 30 | LED Light |
