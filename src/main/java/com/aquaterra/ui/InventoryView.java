@@ -16,6 +16,14 @@ import javafx.scene.layout.VBox;
 
 import java.util.List;
 
+/**
+ * Screen view that lists owned fish and equipment with controls to move, sell, or install items.
+ *
+ * Extends Page.java and places a scrollable inventory panel in the center region while inheriting bottom navigation support. Uses uiFactory and Theme styles to build rows and action buttons for each Fish and Equipment item.
+ *
+ * Reads coins, fish food, and owned items from GameState, and calls GameService to move fish to the aquarium, sell fish, or install equipment while refreshing on show and after actions.
+ */
+
 public class InventoryView extends Page {
     private final GameService service;
     private final GameState state;

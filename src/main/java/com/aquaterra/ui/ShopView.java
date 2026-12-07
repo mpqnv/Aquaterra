@@ -23,7 +23,13 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 
-/** Shows the store's current stock and lets the player buy items. */
+/**
+ * Screen view that displays available store items and lets the player buy them.
+ *
+ * Extends Page.java and places a scrollable store panel with header stats and status messages in the center region while inheriting bottom navigation support. Uses uiFactory, Theme styles, and Product subtypes (Fish, Equipment, FishFood) to render rows and Buy buttons.
+ *
+ * Reads coins, restock countdown, and available products from GameState, calls GameService to purchase items, and uses a one-second Timeline and onShow() to update timers and refresh when stock changes.
+ */
 public class ShopView extends Page {
     private final GameService service;
     private final GameState state;
