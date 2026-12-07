@@ -3,6 +3,7 @@ package com.aquaterra.model;
 import java.util.Random;
 import java.util.UUID;
 
+/** Creates equipment products for specified or randomly selected types. */
 public class EquipmentFactory {
 
     private static final Random random = new Random();

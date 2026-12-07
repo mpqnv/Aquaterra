@@ -21,6 +21,7 @@ import javafx.util.Duration;
 
 import java.net.URL;
 
+/** Displays the aquarium and controls for selecting a fish to place in it. */
 public class AquariumView extends Page {
     private static final double FRAME_WIDTH = 910;
     private static final double FRAME_HEIGHT = 515;
