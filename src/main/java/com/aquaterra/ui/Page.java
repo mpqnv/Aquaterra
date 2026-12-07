@@ -3,7 +3,6 @@ package com.aquaterra.ui;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
 
-/** Base screen layout for pages in the Aquaterra application. */
 public abstract class Page extends BorderPane {
     /**
      * Reports whether this screen uses large navigation buttons.

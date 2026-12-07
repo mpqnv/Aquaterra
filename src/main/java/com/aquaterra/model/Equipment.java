@@ -1,6 +1,5 @@
 package com.aquaterra.model;
 
-/** Represents a piece of aquarium equipment owned or installed by the player. */
 public class Equipment extends Product {
     private final EquipmentTypes equipmentType;
 

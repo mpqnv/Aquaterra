@@ -4,7 +4,6 @@ import java.util.Random;
 
 import java.util.UUID;
 
-/** Creates fish using random species or predefined factory methods. */
 public class FishFactory {
 
     private static final Random random = new Random();

@@ -4,7 +4,6 @@ import com.aquaterra.model.Product;
 
 import java.util.ArrayList;
 
-/** Stores and manages the products available for purchase. */
 public class Store {
     private ArrayList<Product> products = new ArrayList<>();
 

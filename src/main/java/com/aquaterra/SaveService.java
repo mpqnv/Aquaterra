@@ -16,7 +16,6 @@ import java.nio.file.AtomicMoveNotSupportedException;
 import java.util.EnumSet;
 import java.util.List;
 
-/** Saves and loads game state to and from a JSON file. */
 public class SaveService {
     /**
      * create an ObjectMapper

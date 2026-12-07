@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Controls store inventory, restocking, and product purchases. */
 public class StoreService {
     // the shop restocks itself every RESTOCK_INTERVAL seconds
     public static final int RESTOCK_INTERVAL = 10;

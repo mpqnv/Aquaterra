@@ -1,6 +1,5 @@
 package com.aquaterra.model;
 
-/** Base type for products that have an identifier and a price. */
 public abstract class Product {
     private final String id;
     private final double price;

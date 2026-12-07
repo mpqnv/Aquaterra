@@ -11,7 +11,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Runs recurring fish care, equipment, and income updates. */
 public class Timer {
     private static final int HUNGER_INTERVAL = 15;
     private static final int HUNGER_LOSS = 10;
@@ -32,7 +31,6 @@ public class Timer {
     private final Map<Fish, FishTimer> fishTimers = new HashMap<>();
     private int incomeSec; // The fish have one shared counter, not seperate per fish
 
-    /** Tracks elapsed interval counters for an individual fish. */
     private final class FishTimer {
         int hungerSec;
         int starveSec;

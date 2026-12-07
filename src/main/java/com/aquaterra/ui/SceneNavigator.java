@@ -17,7 +17,6 @@ import javafx.util.Duration;
 
 import java.net.URL;
 
-/** Coordinates navigation between application screens and shared top-level UI. */
 public class SceneNavigator {
     private static final double TOP_ICON_SIZE = 44;
     private static final double TOP_VALUE_WIDTH = 80;

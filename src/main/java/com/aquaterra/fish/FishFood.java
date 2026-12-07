@@ -2,7 +2,6 @@ package com.aquaterra.fish;
 
 import com.aquaterra.model.Product;
 
-/** Represents a quantity of fish food that can be owned or sold. */
 public class FishFood extends Product {
     private final int quantity;
 
