@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Stores the player's money, fish food, fish, and equipment. */
 public class Inventory {
     private int fishFood;
     private final List<Fish> ownedFish;

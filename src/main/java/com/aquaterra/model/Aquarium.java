@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/** Tracks the fish and equipment installed in the aquarium. */
 public class Aquarium {
     private final int capacity;
     private final List<Fish> fish = new ArrayList<>();

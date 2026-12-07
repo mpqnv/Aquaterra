@@ -5,7 +5,6 @@ import com.aquaterra.fish.FishSpecies;
 
 import java.util.List;
 
-/** Serializable snapshot of the player's game state. */
 public record SaveData(
     double money,
     int fishFood,
@@ -13,7 +12,6 @@ public record SaveData(
     List<EquipmentData> ownedEquipment,
     List<EquipmentTypes> installedEquipment
 ) {
-    /** Serializable snapshot of a fish in the player's game. */
     public record FishData(
         String id,
         FishSpecies species,
@@ -23,7 +21,6 @@ public record SaveData(
         boolean inAquarium
     ) {}
 
-    /** Serializable snapshot of a piece of owned equipment. */
     public record EquipmentData(
         String id,
         EquipmentTypes equipmentType

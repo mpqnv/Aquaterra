@@ -1,6 +1,5 @@
 package com.aquaterra.model;
 
-/** Defines equipment available in the game and the slots they occupy. */
 public enum EquipmentTypes {
     BASIC_FILTER("Basic Filter", Slot.FILTER, 1, 15.0, "filter1.png"),
     COOLER_FILTER("Cooler Filter", Slot.FILTER, 2, 40.0, "filter2.png"),
@@ -13,7 +12,6 @@ public enum EquipmentTypes {
     WATERCONDITIONER("Water Conditioner", Slot.CONDITIONER, 1, 8.0, "conditioner.png"),
     THERMOMETER("Thermometer", Slot.THERMOMETER, 1, 6.0, "thermometer.png");
 
-    /** Identifies the aquarium equipment slot used for a type of equipment. */
     public enum Slot {
         FILTER, HEATER, AIRPUMP, AUTOFEEDER, LIGHT, CONDITIONER, THERMOMETER
     }
