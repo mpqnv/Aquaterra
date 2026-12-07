@@ -100,9 +100,7 @@ A higher tier of the same slot also satisfies the requirement. For example, an U
 
 ### Modifier formula
 
-```
-bonus = fish coin value × (2% × tier of the installed equipment)
-```
+Bonus = fish coin value × (2% × tier of the installed equipment)
 
 | Installed tier | Modifier |
 |---------------:|---------:|
@@ -118,7 +116,7 @@ Only **installed** equipment counts. Equipment that is still in your inventory h
 
 ### Where the bonus applies
 - **Passive income** (every 60 seconds): each fish in the tank earns 2 coins plus its bonus.
-- **Feeding:** the feed reward is `(2 + bonus) × hunger restored / 20`.
+- **Feeding:** the feed reward is (2 + bonus) × hunger restored / 20.
 
 ### Examples
 
