@@ -141,6 +141,7 @@ I used generative AI tools for targeted tasks during development while keeping f
 - **Manual verification:** Reviewed, edited, and tested every AI suggestion against JavaFX behavior, team conventions, and our automated test suite before merging.
 
 **Aaden Liu 222274856**
+
 I used OpenAI ChatGPT for ideas and debugging during the development of my code:
 
 - **Implementation assistance:** Explored possible implementations for save/load features, fish hunger and health timers, and equipment-related health deterioration
