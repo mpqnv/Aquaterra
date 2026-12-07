@@ -7,6 +7,7 @@ import javafx.animation.Timeline;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
@@ -37,6 +38,10 @@ public class FishGridPane extends GridPane {
 
     private final GameState state;
     private final Map<String, Image> imageCache = new HashMap<>();
+    private final Map<Fish, ProgressBar> hungerBars = new HashMap<>();
+    private final Map<Fish, Label> hungerLabels = new HashMap<>();
+    private final Map<Fish, ProgressBar> healthBars = new HashMap<>();
+    private final Map<Fish, Label> healthLabels = new HashMap<>();
     private List<Fish> lastRendered = new ArrayList<>();
     private final Timeline autoRefresh;
 
@@ -62,17 +67,39 @@ public class FishGridPane extends GridPane {
      */
     public void refresh() {
         List<Fish> fish = state.getAquarium().getFish();
-        if (fish.equals(lastRendered)) {
-            return;
-        }
-        lastRendered = fish;
 
-        getChildren().clear();
-        int maxShown = FISH_PER_ROW * ROWS;
-        for (int i = 0; i < fish.size() && i < maxShown; i++) {
-            int column = i % FISH_PER_ROW;
-            int row = i / FISH_PER_ROW;
-            add(createFishNode(fish.get(i)), column, row);
+        if (!fish.equals(lastRendered)) {
+            lastRendered = new ArrayList<>(fish);
+
+            getChildren().clear();
+            hungerBars.clear();
+            hungerLabels.clear();
+            healthBars.clear();
+            healthLabels.clear();
+
+            int maxShown = FISH_PER_ROW * ROWS;
+
+            for (int i = 0; i < fish.size() && i < maxShown; i++) {
+                int column = i % FISH_PER_ROW;
+                int row = i / FISH_PER_ROW;
+
+                add(createFishNode(fish.get(i)), column, row);
+            }
+        }
+
+        for (Fish currentFish : hungerBars.keySet()) {
+            double hunger = currentFish.getHunger();
+            double health = currentFish.getHealth();
+
+            hungerBars.get(currentFish).setProgress(hunger / 100.0);
+            hungerLabels.get(currentFish).setText(
+                    String.format("Hunger: %.0f/100", hunger)
+            );
+
+            healthBars.get(currentFish).setProgress(health / 100.0);
+            healthLabels.get(currentFish).setText(
+                    String.format("Health: %.0f/100", health)
+            );
         }
     }
 
@@ -85,6 +112,7 @@ public class FishGridPane extends GridPane {
         box.setAlignment(Pos.CENTER);
 
         Image image = loadImage(fish.getSpecies().getAvatarPath());
+
         if (image != null) {
             ImageView view = new ImageView(image);
             view.setFitWidth(FISH_SIZE);
@@ -92,7 +120,30 @@ public class FishGridPane extends GridPane {
             view.setPreserveRatio(true);
             box.getChildren().add(view);
         }
-        box.getChildren().add(new Label(fish.getName()));
+
+        Label nameLabel = new Label(fish.getName());
+
+        Label healthLabel = new Label();
+        ProgressBar healthBar = new ProgressBar(fish.getHealth() / 100.0);
+        healthBar.setPrefWidth(120);
+
+        Label hungerLabel = new Label();
+        ProgressBar hungerBar = new ProgressBar(fish.getHunger() / 100.0);
+        hungerBar.setPrefWidth(120);
+
+        healthBars.put(fish, healthBar);
+        healthLabels.put(fish, healthLabel);
+        hungerBars.put(fish, hungerBar);
+        hungerLabels.put(fish, hungerLabel);
+
+        box.getChildren().addAll(
+                nameLabel,
+                healthLabel,
+                healthBar,
+                hungerLabel,
+                hungerBar
+        );
+
         return box;
     }
 
@@ -100,6 +151,7 @@ public class FishGridPane extends GridPane {
         if (imageCache.containsKey(fileName)) {
             return imageCache.get(fileName);
         }
+
         URL resource = getClass().getResource(FISH_IMAGE_DIR + fileName);
         Image image = (resource == null) ? null : new Image(resource.toExternalForm());
         imageCache.put(fileName, image); // caches misses too, so we don't retry every refresh
