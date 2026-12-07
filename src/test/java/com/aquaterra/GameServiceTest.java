@@ -163,10 +163,14 @@ class GameServiceTest {
         Fish fish = new Fish("f2", FishSpecies.SHARK);
         state.getInventory().addProduct(fish);
         service.moveToAquarium(fish);
+        
+        double before = state.getInventory().getMoney();
+
         assertTrue(service.sellFish(fish).success());
-        assertEquals(1050, state.getInventory().getMoney());
+        assertEquals(before + fish.getPrice() * 0.5, state.getInventory().getMoney(), 0.001);
         assertFalse(fish.getInAquarium());
         assertTrue(state.getAquarium().getFish().isEmpty());
+        assertFalse(state.getInventory().getOwnedFish().contains(fish));
     }
 
     @Test
