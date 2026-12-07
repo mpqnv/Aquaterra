@@ -1,6 +1,6 @@
 package com.aquaterra;
 
-import com.aquaterra.model.Fish;
+import com.aquaterra.fish.Fish;
 import com.aquaterra.model.Inventory;
 
 import javafx.animation.KeyFrame;

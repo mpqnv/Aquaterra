@@ -1,7 +1,7 @@
 package com.aquaterra;
 
 import com.aquaterra.model.EquipmentTypes;
-import com.aquaterra.model.FishSpecies;
+import com.aquaterra.fish.FishSpecies;
 
 import java.util.List;
 

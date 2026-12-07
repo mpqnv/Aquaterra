@@ -1,4 +1,5 @@
-package com.aquaterra.model;
+package com.aquaterra.fish;
+
 import java.util.UUID;
 
 public class FishFoodFactory {

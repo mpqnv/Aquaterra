@@ -14,6 +14,21 @@ public abstract class Page extends BorderPane {
     }
 
     /**
+     * Reports whether this screen shows the coin counter in the top-right corner.
+     *
+     * @return false by default
+     */
+    public boolean showsTopCoinCounter() {
+        return false;
+    }
+
+    /**
+     * Updates displayed counters when shared game state changes.
+     */
+    public void refreshCounters() {
+    }
+
+    /**
      * Places the navigation bar at the bottom of this page.
      *
      * @param navBar navigation bar node
