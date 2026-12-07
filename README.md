@@ -130,6 +130,18 @@ Only **installed** equipment counts. Equipment that is still in your inventory h
 
 ---
 
+## AI Usage
+
+**Pranav Gusain 222060487**
+
+I used generative AI tools for targeted tasks during development while keeping full ownership of the design and code:
+
+- **Test setup:** Generated repetitive test fixtures and sample inputs faster.
+- **Code feedback:** Checked alternative ways to structure loops, JavaFX layouts, and resource cleanup.
+- **Manual verification:** Reviewed, edited, and tested every AI suggestion against JavaFX behavior, team conventions, and our automated test suite before merging.
+
+---
+
 ## Patterns in Codespace
 
 ### UI Factory
