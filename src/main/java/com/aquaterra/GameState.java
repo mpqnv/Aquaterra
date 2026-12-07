@@ -31,6 +31,26 @@ public class GameState {
         return store;
     }
 
+    public boolean hasRequiredEquipment(Fish fish) {
+        return fish.getSpecies().getReqEquipment()
+                .map(aquarium::checkForEquipment)
+                .orElse(true);
+    }
+
+    /**
+     * Coin bonus for a fish whose required equipment (or a higher tier of the same
+     * slot) is installed. Scales with the fish's coin value, so a shark earns far
+     * more than a goldfish. Returns 0 when the equipment is missing.
+     */
+    public double getEquipmentBonus(Fish fish) {
+        return fish.getSpecies().getReqEquipment()
+                .flatMap(required -> aquarium.getInstalledEquipment().stream()
+                        .filter(e -> e.getSlot() == required.getSlot() && e.getTier() >= required.getTier())
+                        .findFirst())
+                .map(installed -> fish.getPrice() * installed.getCoinModifier())
+                .orElse(0.0);
+    }
+
     public void removeDeadFish(Fish fish) {
         if (fish.getHealth() <= 0) {
             aquarium.removeFish(fish);

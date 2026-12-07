@@ -80,6 +80,56 @@ On Windows PowerShell, use `.\mvnw.cmd javafx:run`.
 
 ---
 
+## Equipment Coin Modifiers
+
+Each fish species requires one piece of equipment to stay healthy. A fish without it loses health over time. A fish with it installed earns a **coin bonus** proportional to its own coin value.
+
+### Required equipment per species
+
+| Species | Coin value | Required equipment |
+|---------|-----------:|--------------------|
+| Betta Fish | 7 | Water Heater |
+| Goldfish | 10 | Basic Filter |
+| Clownfish | 25 | Water Conditioner |
+| Yellow Tang | 30 | LED Light |
+| Sea Horse | 60 | Auto Feeder |
+| Octopus | 100 | Thermometer |
+| Shark | 1000 | Ultra Filter |
+
+A higher tier of the same slot also satisfies the requirement. For example, an Ultra Filter covers a Goldfish.
+
+### Modifier formula
+
+```
+bonus = fish coin value × (2% × tier of the installed equipment)
+```
+
+| Installed tier | Modifier |
+|---------------:|---------:|
+| 1 | 2% |
+| 2 | 4% |
+| 3 | 6% |
+
+Only **installed** equipment counts. Equipment that is still in your inventory has no effect.
+
+### Health and equipment
+- **Missing equipment:** the fish loses 2 health every 10 seconds (reduced from 5).
+- **Equipment installed:** each individual food restores 5 health, a small increment per feeding, up to 100.
+
+### Where the bonus applies
+- **Passive income** (every 60 seconds): each fish in the tank earns 2 coins plus its bonus.
+- **Feeding:** the feed reward is `(2 + bonus) × hunger restored / 20`.
+
+### Examples
+
+| Fish | Installed | Bonus per income tick |
+|------|-----------|----------------------:|
+| Goldfish (10) | Basic Filter (tier 1) | 0.2 |
+| Octopus (100) | Thermometer (tier 1) | 2 |
+| Shark (1000) | Ultra Filter (tier 3) | 60 |
+
+---
+
 ## Patterns in Codespace
 
 ### UI Factory

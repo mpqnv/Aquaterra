@@ -7,13 +7,14 @@ import java.util.Optional;
 import static com.aquaterra.model.EquipmentTypes.*;
 
 public enum FishSpecies {
-    // CHANGED: every entry gets a 4th argument, the equipment the species needs
+    // The 4th argument is the equipment the species needs to survive; having it
+    // installed also earns a coin bonus (see GameState.getEquipmentBonus).
     GOLDFISH("Goldfish", 10.0, "goldfish.png", BASIC_FILTER),
     SEAHORSE("Sea Horse", 60.0, "seahorse.gif", AUTOFEEDER),
     YELLOWTANG("Yellow Tang", 30.0, "yellowtang.gif", LEDLIGHT),
     BETTA("Betta Fish", 7.0, "betta-fish.png", BASIC_HEATER),
     OCTOPUS("Octopus", 100.0, "octopus.png", THERMOMETER),
-    SHARK("Shark", 1000.0, "shark.gif", null),
+    SHARK("Shark", 1000.0, "shark.gif", ULTRA_FILTER),
     CLOWNFISH("Clownfish", 25.0, "clownfish.gif", WATERCONDITIONER);
 
     private final String speciesName;
