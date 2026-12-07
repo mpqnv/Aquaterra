@@ -11,9 +11,9 @@ public enum FishSpecies {
     // The 4th argument is the equipment the species needs to survive; having it
     // installed also earns a coin bonus (see GameState.getEquipmentBonus).
     GOLDFISH("Goldfish", 10.0, "goldfish.png", BASIC_FILTER),
-    SEAHORSE("Sea Horse", 60.0, "seahorse.gif", AUTOFEEDER),
+    SEAHORSE("Sea Horse", 75.0, "seahorse.gif", AUTOFEEDER),
     YELLOWTANG("Yellow Tang", 30.0, "yellowtang.gif", LEDLIGHT),
-    BETTA("Betta Fish", 7.0, "betta-fish.png", BASIC_HEATER),
+    BETTA("Betta Fish", 5.0, "betta-fish.png", BASIC_HEATER),
     OCTOPUS("Octopus", 100.0, "octopus.png", THERMOMETER),
     SHARK("Shark", 1000.0, "shark.gif", ULTRA_FILTER),
     CLOWNFISH("Clownfish", 25.0, "clownfish.gif", WATERCONDITIONER);
