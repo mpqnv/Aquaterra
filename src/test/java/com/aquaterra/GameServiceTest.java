@@ -2,6 +2,8 @@ package com.aquaterra;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.aquaterra.fish.Fish;
+import com.aquaterra.fish.FishSpecies;
 import com.aquaterra.model.*;
 import com.aquaterra.store.StoreService;
 

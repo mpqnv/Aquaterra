@@ -2,7 +2,7 @@ package com.aquaterra;
 
 import com.aquaterra.model.Equipment;
 import com.aquaterra.model.EquipmentTypes;
-import com.aquaterra.model.Fish;
+import com.aquaterra.fish.Fish;
 import com.aquaterra.model.Inventory;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.DeserializationFeature;

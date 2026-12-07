@@ -1,5 +1,9 @@
 package com.aquaterra.store;
 
+import com.aquaterra.fish.FishFactory;
+import com.aquaterra.fish.FishFood;
+import com.aquaterra.fish.FishFoodFactory;
+import com.aquaterra.model.Inventory;
 import com.aquaterra.model.*;
 
 import java.util.ArrayList;

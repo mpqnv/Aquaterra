@@ -1,4 +1,6 @@
-package com.aquaterra.model;
+package com.aquaterra.fish;
+
+import com.aquaterra.model.Product;
 
 public class FishFood extends Product {
     private final int quantity;

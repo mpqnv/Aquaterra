@@ -4,12 +4,14 @@ import com.aquaterra.GameService;
 import com.aquaterra.GameState;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 /** Landing page with a welcome message and a quick summary of the player's game. */
 public class HomeView extends Page {
     private final GameState state;
-    private final Label summary = uiFactory.label("");
+    private final Label fishLabel = uiFactory.label("");
+    private final Label foodLabel = uiFactory.label("");
 
     public HomeView(GameService service) {
         this.state = service.getState();
@@ -17,10 +19,15 @@ public class HomeView extends Page {
         Label title = new Label("Aquaterra");
         title.getStyleClass().add(Theme.PAGE_TITLE);
 
-        VBox panel = new VBox(14, title, uiFactory.label("Build and care for your own aquarium."), summary);
+        HBox stats = new HBox(24,
+                statItem("/ui/aquariumbutton.png", fishLabel),
+                statItem("/ui/bowl.png", foodLabel));
+        stats.setAlignment(Pos.CENTER);
+
+        VBox panel = new VBox(16, title, uiFactory.label("Build and care for your own aquarium."), stats);
         panel.getStyleClass().add(Theme.GLASS_PANEL);
         panel.setAlignment(Pos.CENTER);
-        panel.setMaxSize(560, 260);
+        panel.setMaxSize(600, 280);
         setCenter(panel);
         refresh();
     }
@@ -31,14 +38,28 @@ public class HomeView extends Page {
     }
 
     @Override
+    public boolean showsTopCoinCounter() {
+        return true;
+    }
+
+    @Override
     public void onShow() {
         refresh();
     }
 
+    @Override
+    public void refreshCounters() {
+        refresh();
+    }
+
+    private HBox statItem(String iconPath, Label valueLabel) {
+        HBox item = new HBox(8, uiFactory.iconView(iconPath, 24), valueLabel);
+        item.setAlignment(Pos.CENTER);
+        return item;
+    }
+
     private void refresh() {
-        summary.setText(String.format("Coins: %.0f   Fish owned: %d   Fish food: %d",
-                state.getInventory().getMoney(),
-                state.getInventory().getOwnedFish().size(),
-                state.getInventory().getFishFood()));
+        fishLabel.setText("Fish: " + state.getInventory().getOwnedFish().size());
+        foodLabel.setText("Food: " + state.getInventory().getFishFood());
     }
 }

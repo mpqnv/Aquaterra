@@ -1,7 +1,7 @@
 package com.aquaterra;
 
 import com.aquaterra.model.Equipment;
-import com.aquaterra.model.Fish;
+import com.aquaterra.fish.Fish;
 import com.aquaterra.model.Inventory;
 import com.aquaterra.model.Product;
 

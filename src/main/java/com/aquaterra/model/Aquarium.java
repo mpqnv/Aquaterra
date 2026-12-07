@@ -1,5 +1,7 @@
 package com.aquaterra.model;
 
+import com.aquaterra.fish.Fish;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;

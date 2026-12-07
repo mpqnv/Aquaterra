@@ -3,7 +3,7 @@ package com.aquaterra;
 import com.aquaterra.model.Aquarium;
 import com.aquaterra.model.Inventory;
 import com.aquaterra.store.StoreService;
-import com.aquaterra.model.Fish;
+import com.aquaterra.fish.Fish;
 
 /** Holds the shared game objects so every screen uses the same instances. */
 public class GameState {
@@ -12,7 +12,7 @@ public class GameState {
     private final StoreService store = new StoreService();
 
     public GameState() {
-        this(new Inventory(100, 5));
+        this(new Inventory(15, 5));
     }
 
     GameState(Inventory inventory) {

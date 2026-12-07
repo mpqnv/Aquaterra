@@ -1,11 +1,10 @@
 package com.aquaterra.store;
 
-import com.aquaterra.model.Aquarium;
 import com.aquaterra.model.Equipment;
 import com.aquaterra.model.EquipmentFactory;
 import com.aquaterra.model.EquipmentTypes;
-import com.aquaterra.model.Fish;
-import com.aquaterra.model.FishSpecies;
+import com.aquaterra.fish.Fish;
+import com.aquaterra.fish.FishSpecies;
 
 public class StoreCatalog {
 

@@ -1,5 +1,8 @@
 package com.aquaterra.model;
 
+import com.aquaterra.fish.Fish;
+import com.aquaterra.fish.FishFood;
+
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.ArrayList;

@@ -2,7 +2,7 @@ package com.aquaterra.ui;
 
 import com.aquaterra.GameService;
 import com.aquaterra.GameState;
-import com.aquaterra.model.Fish;
+import com.aquaterra.fish.Fish;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.geometry.Insets;
@@ -13,6 +13,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
@@ -20,23 +21,14 @@ import javafx.util.Duration;
 
 import java.net.URL;
 
-/**
- * Screen view that renders the aquarium tank, displays owned fish, and provides buttons for feeding fish.
- *
- * Extends Page.java and places a layered tank display, feeding bar, and status in the center region while inheriting bottom navigation support.
- *
- * Uses GameService to feed a selected fish and read status messages, while reading GameState for aquarium fish, tank capacity, coins, and fish food counts.
- */
-
 public class AquariumView extends Page {
-    private static final double FRAME_WIDTH = 1050;
-    private static final double FRAME_HEIGHT = 675;
+    private static final double FRAME_WIDTH = 910;
+    private static final double FRAME_HEIGHT = 515;
 
     private final GameService service;
     private final GameState state;
     private final FishGridPane fishGrid;
     private final ComboBox<Fish> fishPicker = new ComboBox<>();
-    private final Label statsLabel = new Label();
     private final Label messageLabel = new Label();
     private final Timeline autoRefresh;
 
@@ -77,10 +69,18 @@ public class AquariumView extends Page {
             tank.getChildren().add(frameView);
         }
 
-        statsLabel.getStyleClass().add(Theme.PAGE_TEXT);
         messageLabel.getStyleClass().add(Theme.PAGE_TEXT);
+        messageLabel.setMinHeight(20);
+        messageLabel.setPadding(new Insets(0, 8, 0, 4));
 
         fishPicker.setPromptText("Choose a fish");
+        fishPicker.getStyleClass().add("combo-box");
+        fishPicker.setMinHeight(42);
+        fishPicker.setPrefHeight(42);
+        fishPicker.setMinWidth(205);
+        fishPicker.setPadding(new Insets(4, 14, 4, 12));
+        fishPicker.setStyle("-fx-font-size: 16px;");
+        fishPicker.setOnAction(event -> SoundEffects.playClick());
         fishPicker.setConverter(new javafx.util.StringConverter<>() {
             @Override
             public String toString(Fish fish) {
@@ -95,17 +95,21 @@ public class AquariumView extends Page {
 
         Button feedButton = new Button("Feed");
         feedButton.getStyleClass().add(Theme.AQUA_BUTTON);
+        feedButton.setMinHeight(42);
+        feedButton.setPrefHeight(42);
+        feedButton.setMinWidth(Region.USE_COMPUTED_SIZE);
+        feedButton.setPadding(new Insets(8, 26, 8, 22));
+        feedButton.setStyle("-fx-font-size: 16px;");
         feedButton.setOnAction(event -> feedSelected());
 
-        HBox feedBar = new HBox(12, fishPicker, feedButton, statsLabel);
+        HBox feedBar = new HBox(14, fishPicker, feedButton);
         feedBar.setAlignment(Pos.CENTER);
 
-        VBox center = new VBox(8, tank, feedBar, messageLabel);
-        center.setAlignment(Pos.CENTER);
-        center.setPadding(new Insets(10));
+        VBox center = new VBox(6, tank, feedBar, messageLabel);
+        center.setAlignment(Pos.TOP_CENTER);
+        center.setPadding(new Insets(-65, 10, 0, 10));
         setCenter(center);
 
-        // Fish can die or hunger can change in the background, so poll lightly.
         autoRefresh = new Timeline(new KeyFrame(Duration.seconds(1), event -> refresh()));
         autoRefresh.setCycleCount(Timeline.INDEFINITE);
         autoRefresh.play();
@@ -114,11 +118,15 @@ public class AquariumView extends Page {
     }
 
     @Override
+    public boolean showsTopCoinCounter() {
+        return true;
+    }
+
+    @Override
     public void onShow() {
         refresh();
     }
 
-    /** Stops background updates; call when the view is discarded. */
     public void dispose() {
         autoRefresh.stop();
         fishGrid.stop();
@@ -127,11 +135,35 @@ public class AquariumView extends Page {
     private void feedSelected() {
         Fish selected = fishPicker.getValue();
         if (selected == null) {
-            messageLabel.setText("Choose a fish to feed.");
+            SoundEffects.playClick();
+            messageLabel.setText("Select a fish first.");
             return;
         }
-        messageLabel.setText(service.feed(selected).message());
+        GameService.Result result = service.feed(selected);
+        if (result.success()) {
+            SoundEffects.playFeed();
+            messageLabel.setText(selected.getName() + " enjoyed the snack.");
+        } else {
+            SoundEffects.playClick();
+            messageLabel.setText(formatFeedAlert(result.message()));
+        }
         refresh();
+    }
+
+    private String formatFeedAlert(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return "Couldn't feed right now.";
+        }
+        if (raw.contains("not hungry")) {
+            return "Already full.";
+        }
+        if (raw.contains("No fish food")) {
+            return "Out of fish food.";
+        }
+        if (raw.contains("dead")) {
+            return "That fish is no longer here.";
+        }
+        return raw;
     }
 
     private void refresh() {
@@ -145,12 +177,6 @@ public class AquariumView extends Page {
                 fishPicker.setValue(selected);
             }
         }
-
-        statsLabel.setText(String.format("Coins: %.0f   Fish food: %d   Fish: %d/%d",
-                state.getInventory().getMoney(),
-                state.getInventory().getFishFood(),
-                fish.size(),
-                state.getAquarium().getCapacity()));
     }
 
     private Image loadImage(String path) {

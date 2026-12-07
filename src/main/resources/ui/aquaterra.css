@@ -1,7 +1,7 @@
 .glass-panel {
-    -fx-background-color: rgba(8, 60, 90, 0.55);
+    -fx-background-color: rgba(8, 60, 90, 0.58);
     -fx-background-radius: 24;
-    -fx-border-color: rgba(63, 208, 192, 0.85);
+    -fx-border-color: rgba(82, 224, 210, 0.9);
     -fx-border-radius: 24;
     -fx-border-width: 2;
     -fx-padding: 24;
@@ -9,26 +9,99 @@
 }
 
 .page-title {
+    -fx-font-family: "System", "Helvetica Neue", "Arial", sans-serif;
     -fx-text-fill: #e6fffb;
     -fx-font-size: 34px;
     -fx-font-weight: bold;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 6, 0.3, 0, 2);
+    -fx-font-smoothing-type: lcd;
+    -fx-padding: 2 14 2 2;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 5, 0.2, 0, 2);
 }
 
 .page-text {
+    -fx-font-family: "System", "Helvetica Neue", "Arial", sans-serif;
     -fx-text-fill: #bff5ee;
     -fx-font-size: 18px;
+    -fx-font-smoothing-type: lcd;
+    -fx-padding: 1 10 1 2;
 }
 
 .aqua-button {
-    -fx-background-color: linear-gradient(to bottom, #4fe0cf, #1f9c93);
+    -fx-font-family: "System", "Helvetica Neue", "Arial", sans-serif;
+    -fx-background-color: linear-gradient(to bottom, #54ead8, #1c968d);
     -fx-text-fill: #04323a;
+    -fx-font-size: 15px;
     -fx-font-weight: bold;
+    -fx-font-smoothing-type: lcd;
     -fx-background-radius: 18;
-    -fx-padding: 8 20 8 20;
+    -fx-padding: 8 24 8 22;
     -fx-cursor: hand;
 }
 
 .aqua-button:hover {
-    -fx-background-color: linear-gradient(to bottom, #7ff0e2, #2fb7ac);
+    -fx-background-color: linear-gradient(to bottom, #85f5e8, #2eb5aa);
+}
+
+.combo-box {
+    -fx-background-color: linear-gradient(to bottom, rgba(16, 98, 128, 0.9), rgba(8, 56, 82, 0.95));
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(82, 224, 210, 0.85);
+    -fx-border-radius: 14;
+    -fx-border-width: 1.5;
+    -fx-padding: 2 10 2 8;
+    -fx-cursor: hand;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #e6fffb;
+    -fx-background-color: transparent;
+    -fx-padding: 4 12 4 8;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: rgba(8, 56, 82, 0.96);
+    -fx-border-color: rgba(82, 224, 210, 0.85);
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: rgba(79, 224, 207, 0.28);
+}
+
+.scroll-pane {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .scroll-bar:vertical,
+.scroll-pane .scroll-bar:horizontal {
+    -fx-background-color: rgba(8, 56, 82, 0.45);
+    -fx-background-radius: 8;
+}
+
+.scroll-pane .scroll-bar .thumb {
+    -fx-background-color: rgba(79, 224, 207, 0.55);
+    -fx-background-radius: 8;
+}
+
+.scroll-pane .scroll-bar .thumb:hover {
+    -fx-background-color: rgba(127, 240, 226, 0.8);
+}
+
+.slider .track {
+    -fx-background-color: rgba(8, 56, 82, 0.85);
+    -fx-background-radius: 6;
+    -fx-pref-height: 8;
+}
+
+.slider .thumb {
+    -fx-background-color: linear-gradient(to bottom, #7ff0e2, #1f9c93);
+    -fx-background-radius: 10;
+    -fx-pref-width: 18;
+    -fx-pref-height: 18;
 }
