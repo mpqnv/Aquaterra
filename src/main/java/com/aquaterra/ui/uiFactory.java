@@ -7,6 +7,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
+/** Builds consistently styled JavaFX controls and UI elements. */
 public class uiFactory {
     public static Button button(String text, Runnable action) {
         Button button = new Button(text);

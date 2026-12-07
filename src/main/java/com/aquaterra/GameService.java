@@ -15,6 +15,7 @@ public class GameService {
     public static final double COINS_PER_FEED = 2;
     public static final double HEALTH_PER_FEED = 5;
 
+    /** Represents the outcome of a player action and a message for the UI. */
     public record Result(boolean success, String message) {
         static Result ok(String message) {
             return new Result(true, message);

@@ -8,6 +8,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.nio.file.Path;
 
+/** JavaFX application entry point that initializes and starts the Aquaterra game. */
 public class Main extends Application {
     private GameState gameState;
     private Timer gameTimer;

@@ -6,6 +6,7 @@ import java.util.Optional;
 
 import static com.aquaterra.model.EquipmentTypes.*;
 
+/** Defines the available fish species and their store and habitat properties. */
 public enum FishSpecies {
     // The 4th argument is the equipment the species needs to survive; having it
     // installed also earns a coin bonus (see GameState.getEquipmentBonus).
