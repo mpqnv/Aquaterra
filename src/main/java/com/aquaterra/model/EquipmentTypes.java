@@ -16,6 +16,8 @@ public enum EquipmentTypes {
         FILTER, HEATER, AIRPUMP, AUTOFEEDER, LIGHT, CONDITIONER, THERMOMETER
     }
 
+    public static final double COIN_MODIFIER_PER_TIER = 0.02;
+
     private final String equipmentName;
     private final Slot slot;
     private final int tier;
@@ -43,6 +45,11 @@ public enum EquipmentTypes {
         this.tier = tier;
         this.price = price;
         this.avatarPath = avatarPath;
+    }
+
+    /** Fraction of a fish's coin value earned as a bonus; grows with tier (2% per tier). */
+    public double getCoinModifier() {
+        return COIN_MODIFIER_PER_TIER * tier;
     }
 
     public EquipmentTypes getNextTier() {

@@ -13,6 +13,7 @@ public class GameService {
     public static final double FEED_AMOUNT = 20;
     public static final double SELL_RATIO = 0.5;
     public static final double COINS_PER_FEED = 2;
+    public static final double HEALTH_PER_FEED = 5;
 
     public record Result(boolean success, String message) {
         static Result ok(String message) {
@@ -93,9 +94,14 @@ public class GameService {
         fish.setHunger(before + FEED_AMOUNT);
         double restored = fish.getHunger() - before;
 
-        double reward = COINS_PER_FEED * restored / FEED_AMOUNT;
+        double reward = (COINS_PER_FEED + state.getEquipmentBonus(fish)) * restored / FEED_AMOUNT;
         Inventory inventory = state.getInventory();
         inventory.setMoney(inventory.getMoney() + reward);
+
+        // fish with their required equipment installed recover a little health per food
+        if (state.hasRequiredEquipment(fish)) {
+            fish.setHealth(fish.getHealth() + HEALTH_PER_FEED);
+        }
 
         return Result.ok(String.format("Fed %s. +%.1f coins.", fish.getName(), reward));
     }

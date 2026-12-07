@@ -109,6 +109,47 @@ class GameServiceTest {
     }
 
     @Test
+    void equipmentBonusScalesWithFishValue() {
+        Fish goldfish = new Fish("g", FishSpecies.GOLDFISH);
+        Fish shark = new Fish("s", FishSpecies.SHARK);
+        assertEquals(0, state.getEquipmentBonus(goldfish), 0.001);
+
+        state.getAquarium().addEquipment(EquipmentTypes.BASIC_FILTER);
+        state.getAquarium().addEquipment(EquipmentTypes.ULTRA_FILTER);
+        // ULTRA_FILTER replaces BASIC_FILTER (same slot) and satisfies both fish
+        assertEquals(10.0 * 0.06, state.getEquipmentBonus(goldfish), 0.001);
+        assertEquals(1000.0 * 0.06, state.getEquipmentBonus(shark), 0.001);
+    }
+
+    @Test
+    void feedingWithRequiredEquipmentEarnsBonus() {
+        Fish shark = new Fish("s2", FishSpecies.SHARK);
+        state.getInventory().addProduct(shark);
+        service.moveToAquarium(shark);
+        state.getAquarium().addEquipment(EquipmentTypes.ULTRA_FILTER);
+        shark.setHunger(0);
+        double before = state.getInventory().getMoney();
+        service.feed(shark);
+        assertEquals(before + GameService.COINS_PER_FEED + 60.0, state.getInventory().getMoney(), 0.001);
+    }
+
+    @Test
+    void feedingRestoresHealthOnlyWithRequiredEquipment() {
+        Fish fish = new Fish("h1", FishSpecies.GOLDFISH);
+        state.getInventory().addProduct(fish);
+        service.moveToAquarium(fish);
+        fish.setHealth(50);
+        fish.setHunger(0);
+        service.feed(fish);
+        assertEquals(50, fish.getHealth(), 0.001);
+
+        state.getAquarium().addEquipment(EquipmentTypes.BASIC_FILTER);
+        fish.setHunger(0);
+        service.feed(fish);
+        assertEquals(50 + GameService.HEALTH_PER_FEED, fish.getHealth(), 0.001);
+    }
+
+    @Test
     void placeEquipmentInstallsAndConsumesItem() {
         Equipment filter = EquipmentFactory.createEquipment(EquipmentTypes.BASIC_FILTER);
         assertTrue(state.getInventory().addProduct(filter));

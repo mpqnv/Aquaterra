@@ -20,7 +20,7 @@ public class Timer {
 
     // a fish missing the equipment its species needs to lose health over time
     private static final int EQUIPMENT_INTERVAL = 10;
-    private static final int EQUIPMENT_DAMAGE = 5;
+    private static final int EQUIPMENT_DAMAGE = 2;
 
     private static final int INCOME_INTERVAL = 60;
     private static final double INCOME_PER_FISH = 2;
@@ -82,10 +82,13 @@ public class Timer {
         }
         incomeSec = 0;
 
-        int alive = gameState.getAquarium().getFish().size();
-        if (alive > 0) {
+        double income = 0;
+        for (Fish fish : gameState.getAquarium().getFish()) {
+            income += INCOME_PER_FISH + gameState.getEquipmentBonus(fish);
+        }
+        if (income > 0) {
             Inventory inventory = gameState.getInventory();
-            inventory.setMoney(inventory.getMoney() + alive * INCOME_PER_FISH);
+            inventory.setMoney(inventory.getMoney() + income);
         }
     }
 
