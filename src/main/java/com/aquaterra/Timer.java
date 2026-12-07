@@ -13,7 +13,7 @@ import java.util.Map;
 
 /** Runs recurring fish care, equipment, and income updates. */
 public class Timer {
-    private static final int HUNGER_INTERVAL = 15;
+    private static final int HUNGER_INTERVAL = 5;
     private static final int HUNGER_LOSS = 10;
 
     private static final int STARVATION_INTERVAL = 5;
