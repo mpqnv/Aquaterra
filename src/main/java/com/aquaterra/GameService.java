@@ -12,7 +12,7 @@ import com.aquaterra.model.Product;
 public class GameService {
     public static final double FEED_AMOUNT = 20;
     public static final double SELL_RATIO = 0.5;
-    public static final double COINS_PER_FEED = 2;
+    public static final double COINS_PER_FEED = 3;
     public static final double HEALTH_PER_FEED = 5;
 
     /** Represents the outcome of a player action and a message for the UI. */
