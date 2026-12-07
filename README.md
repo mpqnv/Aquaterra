@@ -67,9 +67,41 @@ On Windows PowerShell, use `.\mvnw.cmd javafx:run`.
 
 ### 7. Requirements-to-Test Map
 
-| Requirement | Test |
-|-------------|------|
-| _TODO: e.g. Player can buy a product_ | _TODO: e.g. `GameServiceTest`_ |
+Automated testing is implemented using JUnit 5 to verify gameplay mechanics, inventory management, store operations, equipment functionality, and data persistence
+
+| Requirement | Test Class | Test Method |
+|---|---|---|
+| Purchasing a fish updates the inventory, store, and balance | GameServiceTest | `buyMovesFishFromStoreToInventoryAndChargesMoney()` |
+| Purchasing fails when funds are insufficient | GameServiceTest | `buyFailsWithoutMoney()` |
+| Only owned fish can be placed in the aquarium | GameServiceTest | `moveToAquariumRequiresOwnership()` |
+| Feeding consumes food and restores hunger | GameServiceTest | `feedConsumesFoodAndRaisesHunger()` |
+| Feeding rewards the player with coins | GameServiceTest | `feedingWithRequiredEquipmentEarnsBonus()` |
+| Feeding rewards the player are proportional to hunger restored| GameServiceTest |`feedingRestoresHealthOnlyWithRequiredEquipment()` |
+| Installing equipment removes it from the inventory | GameServiceTest | `placeEquipmentInstallsAndConsumesItem()` |
+| Selling a fish returns half its price and removes it from the aquarium and inventory | GameServiceTest | `sellFishPaysHalfPriceAndRemovesFish()` |
+| The store automatically restocks when its countdown reaches zero | GameServiceTest | `storeRestocksWhenCountdownReachesZero()` |
+| Installed equipment is not offered again after restocking | GameServiceTest | `storeDoesNotReofferInstalledEquipmentAfterRestock()` |
+| Resetting the store refreshes available products | GameServiceTest | `resetStoreRestocksCatalog()` |
+| Player currency and food inventory are preserved after saving and loading | SaveServiceTest | `savesAndLoadsInventory()` |
+| Equipment bonuses scale with fish value and equipment tier | GameServiceTest | `equipmentBonusScalesWithFishValue()` |
+| Purchasing a fish updates the inventory, store, and balance | GameServiceTest | `buyMovesFishFromStoreToInventoryAndChargesMoney()` |
+| Feeding rewards the player with coins | GameServiceTest | `feedingEarnsCoinsForHungerRestored()` |
+| Feeding rewards are proportional to hunger restored | GameServiceTest | `feedingAlmostFullFishPaysProportionally()` |
+
+#### Test Results
+
+Run the full test suite:
+```bash ./mvnw clean test```
+
+On Windows Powershell:
+```powershell ./mvnw.cmd clean test```
+
+<img width="700" height="250" alt="image" src="https://github.com/user-attachments/assets/a3fe6e78-7772-458e-875f-f9fbf6fb760b" />
+
+
+#### Testing Limitations
+Additional test coverage could include hunger and health timers, fish death, corrupted save files, and GUI interactions
+
 
 ### 8. Design Rationale
 - Why `GameService` is the single entry point for the UI
@@ -158,3 +190,5 @@ I used OpenAI ChatGPT for ideas and debugging during the development of my code:
 - Usage:
     - **InventoryView** creates *statsLabel*, *messageLabel*, empty state text, and action buttons for *Add to tank*, *Sell*, and *Install*.
     - **ShopView**, **HomeView**, and **SceneNavigator** follow the same pattern.
+
+## Test Results
