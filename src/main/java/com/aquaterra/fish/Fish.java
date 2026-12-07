@@ -2,6 +2,7 @@ package com.aquaterra.fish;
 
 import com.aquaterra.model.Product;
 
+/** Represents a fish in the aquarium, including its species, condition, and inventory status. */
 public class Fish extends Product {
     private FishSpecies species;
     private String name;
