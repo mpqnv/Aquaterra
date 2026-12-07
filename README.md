@@ -180,6 +180,15 @@ I used OpenAI ChatGPT for ideas and debugging during the development of my code:
 - **Testing:** Used to debug tests by resolving inconsistencies between expected and actual behaviour
 - **Manual verification:** Reviewed and adapted AI suggestions against my own code. Debugged my implementations through code review and testing
 
+**Syed Ashad Hassan Rizvi 22035752**
+
+I used Claude (Anthropic) for explanations, debugging, and drafting code that I reviewed and integrated:
+
+- **Implementation assistance:** Drafted the tiered equipment system (slots and tiers), the store's duplicate-product check, the feeding reward and 60-second passive income, the equipment-damage check in the timer, the timed shop restock with a countdown in the shop page, and the 3-per-row fish grid layout
+- **Debugging:** Helped diagnose a Git merge conflict, compile errors after the equipment refactor, and a Maven build failure caused by a JDK version mismatch
+- **Testing:** Helped write tests for the feeding rewards, the store re-offering installed equipment, and the timed restock
+- **Manual verification:** Reviewed and adapted suggestions against our existing code and teammates' work, compiled and ran the full test suite (`./mvnw test`), and played the game to check the behaviour
+
 ---
 
 ## Patterns in Codespace
