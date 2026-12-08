@@ -107,7 +107,19 @@ Additional test coverage could include hunger and health timers, fish death, cor
 - Why `GameService` is the single entry point for the UI
 - Why factories create products
 - See [Patterns in Codespace](#patterns-in-codespace)
-- _TODO: add trade-offs and alternatives considered_
+- ## Trade-offs and Alternatives Considered
+
+- **Centralised game actions:** `GameService` keeps action validation and feedback in one place. Calling model methods directly from each view would require fewer layers, but could duplicate checks across screens.
+
+- **Product factories:** Factories centralise product creation, UUID generation, and default values. Direct constructor calls are simpler for individual objects, while factories make shared creation rules easier to update.
+
+- **Periodic UI updates:** The fish status display refreshes every 500 milliseconds. This works with the existing model, but introduces a small display delay. JavaFX observable properties could update controls immediately, though they would require additional model changes.
+
+- **Hover-visible status bars:** Showing bars on hover reduces visual clutter. Always-visible bars would make every fish’s condition easier to monitor at once.
+
+- **Shared music player:** Reusing one player allows music to continue between pages. Creating a player each time the page opens would simplify page ownership, but could restart the track and require more resource cleanup.
+
+- **Fixed food packs:** A standard price and quantity keep food creation straightforward. Configurable pack sizes would offer more variety but require additional product settings and UI choices.
 
 
 ---
@@ -188,6 +200,14 @@ I used Claude (Anthropic) for explanations, debugging, and drafting code that I 
 - **Debugging:** Helped diagnose a Git merge conflict, compile errors after the equipment refactor, and a Maven build failure caused by a JDK version mismatch
 - **Testing:** Helped write tests for the feeding rewards, the store re-offering installed equipment, and the timed restock
 - **Manual verification:** Reviewed and adapted suggestions against our existing code and teammates' work, compiled and ran the full test suite (`./mvnw test`), and played the game to check the behaviour
+
+**John Yildirim 221250998**
+
+I used ChatGPT to support my work on the fish food factory, music player, and fish status display:
+
+- **Code drafting and implementation:** ChatGPT helped draft and implement food-pack creation, JavaFX playback controls, and hover-visible health and hunger bars.
+- **Code explanations:** ChatGPT helped me understand input validation, UUID generation, event handlers, and automatic bar updates.
+- **Review and adaptation:** I reviewed the suggestions and requested changes to fit our project structure and the features I was implementing.
 
 ---
 
