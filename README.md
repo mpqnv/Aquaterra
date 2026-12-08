@@ -429,9 +429,37 @@ sequenceDiagram
 - See [Get Started](#get-started)
 
 ### 6. Sample Data
-- Starting state: 100 coins, 5 fish food, an empty aquarium
+- Starting state: 15 coins, 5 fish food, an empty aquarium, no equipment
 - Store catalog: 3 random fish, one equipment item per slot, and fish food
-- _TODO: add example fish and equipment values_
+
+Fish species available in the catalog (prices are in coins):
+
+| Species | Price | Required equipment |
+|---|---:|---|
+| Goldfish | 10 | Basic Filter |
+| Sea Horse | 75 | Auto Feeder |
+| Yellow Tang | 30 | LED Light |
+| Betta Fish | 5 | Water Heater |
+| Octopus | 100 | Thermometer |
+| Shark | 1,000 | Ultra Filter |
+| Clownfish | 25 | Water Conditioner |
+
+Equipment available in the catalog (prices are in coins):
+
+| Equipment | Slot | Tier | Price |
+|---|---|---:|---:|
+| Basic Filter | Filter | 1 | 15 |
+| Cooler Filter | Filter | 2 | 40 |
+| Ultra Filter | Filter | 3 | 100 |
+| Water Heater | Heater | 1 | 20 |
+| Advanced Heater | Heater | 2 | 55 |
+| Air Pump | Air pump | 1 | 12 |
+| Auto Feeder | Auto feeder | 1 | 30 |
+| LED Light | Light | 1 | 18 |
+| Water Conditioner | Conditioner | 1 | 8 |
+| Thermometer | Thermometer | 1 | 6 |
+
+Each fish food pack costs 5 coins and adds 10 units of food. The initial store stock contains three randomly selected fish, one tier-1 equipment item per slot, and one fish food pack.
 
 ### 7. Requirements-to-Test Map
 
@@ -543,6 +571,14 @@ Only **installed** equipment counts. Equipment that is still in your inventory h
 ---
 
 ## AI Usage
+
+**Alper Diker [222432124]**
+
+I used Google Gemini for visual asset generation, JavaFX UI styling, and debugging during development while maintaining full ownership of the final implementation:
+
+- **Asset generation and styling:** Generated Frutiger Aero visual assets (including the goldfish logo, aquarium UI icons, buttons, and fish food graphics) and iterated on aquaterra.css styling and JavaFX UI layouts across AquariumView, HomeView, InventoryView, and ShopView.
+- **Implementation and debugging:** Explored fixes for JavaFX layout clipping, overlapping panels, audio integration (bootup.mp3, underwater.wav, click/feed sound effects), Maven build execution (./mvnw clean javafx:run), and concurrency safety in the game timer loop.
+- **Manual verification:** Reviewed, edited, and tested all AI-assisted CSS, layout, and code changes locally, verified asset transparency and alignment, and ran ./mvnw test and full gameplay checks
 
 **Pranav Gusain 222060487**
 
