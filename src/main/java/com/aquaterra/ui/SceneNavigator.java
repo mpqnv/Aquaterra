@@ -32,6 +32,11 @@ public class SceneNavigator {
     private final Timeline counterPoller;
     private Page current;
 
+    /**
+     * Creates a navigator that displays screens backed by the supplied service.
+     *
+     * @param service service used by application screens
+     */
     public SceneNavigator(GameService service) {
         this.service = service;
 
@@ -65,6 +70,11 @@ public class SceneNavigator {
         SoundEffects.startAmbient();
     }
 
+    /**
+     * Returns the root node containing the current screen.
+     *
+     * @return application root pane
+     */
     public StackPane getRoot() {
         return root;
     }
@@ -89,6 +99,7 @@ public class SceneNavigator {
         show(new MusicPlayerView(musicPlayer));
     }
 
+    /** Stops navigation-related timelines and releases shared media resources. */
     public void dispose() {
         counterPoller.stop();
         disposeCurrent();

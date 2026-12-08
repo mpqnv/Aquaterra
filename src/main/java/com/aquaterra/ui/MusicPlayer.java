@@ -43,6 +43,11 @@ public class MusicPlayer extends StackPane {
     private MediaPlayer player;
     private double volume = 0.35;
 
+    /**
+     * Creates the music player interface with an action for closing it.
+     *
+     * @param closeAction action to run when the close hotspot is selected
+     */
     public MusicPlayer(Runnable closeAction) {
         setAlignment(Pos.CENTER);
         setPrefSize(PLAYER_WIDTH, PLAYER_HEIGHT);

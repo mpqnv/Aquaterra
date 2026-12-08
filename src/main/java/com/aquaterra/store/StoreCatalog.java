@@ -9,6 +9,11 @@ import com.aquaterra.fish.FishSpecies;
 /** Creates the store instance containing the game's default catalog. */
 public class StoreCatalog {
 
+    /**
+     * Creates a store populated with the default fish and equipment.
+     *
+     * @return the default store
+     */
     public static Store createDefaultStore() {
         Store store = new Store();
 

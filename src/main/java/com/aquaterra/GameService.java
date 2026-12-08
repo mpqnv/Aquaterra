@@ -28,6 +28,11 @@ public class GameService {
 
     private final GameState state;
 
+    /**
+     * Creates a service for player actions using the specified game state.
+     *
+     * @param state shared game state to update
+     */
     public GameService(GameState state) {
         this.state = state;
     }
@@ -36,6 +41,12 @@ public class GameService {
         return state;
     }
 
+    /**
+     * Attempts to purchase a product currently offered by the store.
+     *
+     * @param product product to purchase
+     * @return the outcome and user-facing message
+     */
     public Result buy(Product product) {
         if (product == null) {
             return Result.fail("Nothing selected.");
@@ -50,6 +61,12 @@ public class GameService {
         return Result.ok("Purchased for " + product.getPrice() + " coins.");
     }
 
+    /**
+     * Attempts to move an owned fish into the aquarium.
+     *
+     * @param fish fish to move
+     * @return the outcome and user-facing message
+     */
     public Result moveToAquarium(Fish fish) {
         if (fish == null || !state.getInventory().getOwnedFish().contains(fish)) {
             return Result.fail("You don't own this fish.");
@@ -63,6 +80,12 @@ public class GameService {
         return Result.ok(fish.getName() + " added to the aquarium.");
     }
 
+    /**
+     * Attempts to install owned equipment in the aquarium.
+     *
+     * @param equipment equipment to install
+     * @return the outcome and user-facing message
+     */
     public Result placeEquipment(Equipment equipment) {
         if (equipment == null || !state.getInventory().getOwnedEquipment().contains(equipment)) {
             return Result.fail("You don't own this equipment.");
@@ -78,6 +101,12 @@ public class GameService {
         return Result.ok(equipment.getName() + " installed.");
     }
 
+    /**
+     * Attempts to feed an aquarium fish using one unit of fish food.
+     *
+     * @param fish fish to feed
+     * @return the outcome and user-facing message
+     */
     public Result feed(Fish fish) {
         if (fish == null || !fish.getInAquarium()) {
             return Result.fail("Fish must be in the aquarium.");
@@ -107,6 +136,12 @@ public class GameService {
         return Result.ok(String.format("Fed %s. +%.1f coins.", fish.getName(), reward));
     }
 
+    /**
+     * Sells an owned fish and credits its resale value to the player's balance.
+     *
+     * @param fish fish to sell
+     * @return the outcome and user-facing message
+     */
     public Result sellFish(Fish fish) {
         Inventory inventory = state.getInventory();
         if (fish == null || !inventory.getOwnedFish().contains(fish)) {
@@ -119,6 +154,11 @@ public class GameService {
         return Result.ok("Sold " + fish.getName() + " for " + value + " coins.");
     }
 
+    /**
+     * Restocks the store using the current inventory.
+     *
+     * @return the outcome and user-facing message
+     */
     public Result resetStore() {
         state.getStore().resetStore(state.getInventory());
         return Result.ok("Store restocked.");

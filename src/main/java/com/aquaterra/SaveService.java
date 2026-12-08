@@ -34,12 +34,21 @@ public class SaveService {
     // save file location
     private final Path savePath;
 
-    // accept file location and store absolute path
+    /**
+     * Creates a save service for the specified save file.
+     *
+     * @param savePath path to the save file
+     */
     public SaveService(Path savePath) {
         this.savePath = savePath;
     }
 
-    // add save info to a file
+    /**
+     * Writes the current game state to the configured save file.
+     *
+     * @param state game state to serialize
+     * @throws IOException if the save cannot be written
+     */
     public void save(GameState state) throws IOException {
         // get existing player inventory from GameState
         Inventory inventory = state.getInventory();
@@ -112,7 +121,12 @@ public class SaveService {
         }
     }
 
-    // read saved game and return GameState object
+    /**
+     * Loads and validates game state from the configured save file.
+     *
+     * @return the restored game state
+     * @throws IOException if the file cannot be read or contains invalid data
+     */
     public GameState load() throws IOException {
         /**
          * mapper.readValue deserializes
@@ -230,7 +244,12 @@ public class SaveService {
         return state;
     }
 
-    // decides whether they want to start a new game or continue an old one
+    /**
+     * Loads the saved game, or creates a new game if no save file exists.
+     *
+     * @return the loaded or newly initialized game state
+     * @throws IOException if an existing save cannot be read
+     */
     public GameState loadOrNew() throws IOException {
         if (Files.notExists(savePath)) {
             return new GameState();

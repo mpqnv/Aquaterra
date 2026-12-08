@@ -33,6 +33,11 @@ public class AquariumView extends Page {
     private final Label messageLabel = new Label();
     private final Timeline autoRefresh;
 
+    /**
+     * Creates the aquarium screen using the state provided by the game service.
+     *
+     * @param service service used to access and update the game
+     */
     public AquariumView(GameService service) {
         this.service = service;
         this.state = service.getState();
@@ -128,6 +133,7 @@ public class AquariumView extends Page {
         refresh();
     }
 
+    /** Stops this screen's background refresh tasks. */
     public void dispose() {
         autoRefresh.stop();
         fishGrid.stop();

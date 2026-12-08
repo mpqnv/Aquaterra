@@ -54,10 +54,22 @@ public enum EquipmentTypes {
         return COIN_MODIFIER_PER_TIER * tier;
     }
 
+    /**
+     * Returns the next equipment tier for this item's slot, if one exists.
+     *
+     * @return next tier, or null if no higher tier is defined
+     */
     public EquipmentTypes getNextTier() {
         return find(slot, tier + 1);
     }
 
+    /**
+     * Finds an equipment type matching a slot and tier.
+     *
+     * @param slot equipment slot
+     * @param tier equipment tier
+     * @return matching type, or null if none exists
+     */
     public static EquipmentTypes find(Slot slot, int tier) {
         for (EquipmentTypes t : values()) {
             if (t.slot == slot && t.tier == tier) {

@@ -39,6 +39,11 @@ public class ShopView extends Page {
     private List<Product> lastShown = List.of();
     private final Timeline ticker;
 
+    /**
+     * Creates the shop screen for the supplied game service.
+     *
+     * @param service service used to access and update the game
+     */
     public ShopView(GameService service) {
         this.service = service;
         this.state = service.getState();

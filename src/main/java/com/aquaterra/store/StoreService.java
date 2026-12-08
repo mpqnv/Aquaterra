@@ -18,10 +18,16 @@ public class StoreService {
     private List<Product> catalog = new ArrayList<>();
     private int secondsUntilRestock = RESTOCK_INTERVAL;
 
+    /** Creates a store service and populates its initial catalog. */
     public StoreService() {
         populate(null);
     }
 
+    /**
+     * Advances the store countdown and restocks when its interval expires.
+     *
+     * @param inventory inventory used to determine available upgrade tiers
+     */
     public void tick(Inventory inventory) {
         secondsUntilRestock--;
         if (secondsUntilRestock <= 0) {
@@ -33,6 +39,13 @@ public class StoreService {
         return secondsUntilRestock;
     }
 
+    /**
+     * Attempts to purchase a product currently in the catalog.
+     *
+     * @param inventory inventory to charge and update
+     * @param product product to purchase
+     * @return purchased product, or null if the purchase cannot be completed
+     */
     public Product buyProduct(Inventory inventory, Product product) {
         if (inventory == null || product == null || !catalog.contains(product)) {
             return null;
@@ -90,6 +103,11 @@ public class StoreService {
         return catalog.add(product);
     }
 
+    /**
+     * Replaces the catalog and restarts the restock countdown.
+     *
+     * @param inventory inventory used to determine available upgrade tiers
+     */
     public void resetStore(Inventory inventory) {
         catalog = new ArrayList<>();
         populate(inventory);
@@ -103,6 +121,12 @@ public class StoreService {
         return Collections.unmodifiableList(catalog);
     }
 
+    /**
+     * Removes a product from the current catalog.
+     *
+     * @param product product to remove
+     * @return true if the product was present and removed
+     */
     public boolean removeProduct(Product product) {
         return catalog.remove(product);
     }

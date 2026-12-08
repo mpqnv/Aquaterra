@@ -39,6 +39,11 @@ public class Timer {
         int equipSec;
     }
 
+    /**
+     * Creates the recurring game timer for the given game state.
+     *
+     * @param gameState game state updated by timer ticks
+     */
     public Timer(GameState gameState) {
         this.gameState = gameState;
 
@@ -46,10 +51,12 @@ public class Timer {
         timeline.setCycleCount(Timeline.INDEFINITE);
     }
 
+    /** Starts recurring game updates. */
     public void start() {
         timeline.play();
     }
 
+    /** Stops recurring game updates. */
     public void stop() {
         timeline.stop();
     }

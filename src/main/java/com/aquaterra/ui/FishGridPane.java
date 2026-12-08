@@ -45,6 +45,11 @@ public class FishGridPane extends GridPane {
     private List<Fish> lastRendered = List.of();
     private final Timeline autoRefresh;
 
+    /**
+     * Creates a grid that displays fish from the given game state.
+     *
+     * @param state game state providing aquarium contents
+     */
     public FishGridPane(GameState state) {
         this.state = state;
 

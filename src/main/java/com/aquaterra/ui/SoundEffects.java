@@ -17,6 +17,7 @@ public final class SoundEffects {
     private SoundEffects() {
     }
 
+    /** Plays the startup sound effect when its resource is available. */
     public static void playBootup() {
         URL resource = SoundEffects.class.getResource("/sounds/bootup.mp3");
         if (resource == null) {
@@ -60,12 +61,14 @@ public final class SoundEffects {
         }
     }
 
+    /** Plays the standard button click sound. */
     public static void playClick() {
         if (CLICK != null) {
             CLICK.play(0.5);
         }
     }
 
+    /** Plays the fish-feeding sound effect. */
     public static void playFeed() {
         if (FEED != null) {
             FEED.play(0.65);
