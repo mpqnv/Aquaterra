@@ -106,25 +106,11 @@ On Windows PowerShell, use `.\mvnw.cmd javafx:run`.
 <img width="1212" height="402" alt="image" src="https://github.com/user-attachments/assets/aa747a58-ebf5-4279-898c-af0209ffa4d1" />
 
 
-Generate the Javadoc:
-```bash
-./mvnw javadoc:javadoc
-```
-On Windows PowerShell, use `.\mvnw.cmd javadoc:javadoc`.
-
-**Result:** `BUILD SUCCESS` (about 8 seconds). The HTML is written to `target/reports/apidocs/`; open `index.html` to browse it.
-
-The build reports 100 Javadoc warnings, and none of them fail it. They fall into these groups:
-- Records (`GameService.Result`, `SaveData`, `FishData`, `EquipmentData`) have no `@param` tags.
-- Public getters, setters, constants, and enum values have no comment (`Equipment`, `EquipmentTypes`, `Fish`, `FishSpecies`, `Inventory`, `GameState`, `Theme`, and others).
-- Classes that use a default constructor have no comment (`Main`, `Page`, `Store`, `StoreCatalog`, and the factories).
-- A few `@return` tags are missing, or have no main description (`EquipmentTypes.getCoinModifier`, `StoreService.getAvailableProducts`, `Fish` health and hunger getters).
 
 ### 4. UML Diagrams
 - Class diagram (model and service layers)
 - Sequence diagram (e.g. buying an item from the shop)
-- _TODO: add diagrams and check them against the code_
-
+  
 `Fish`, `Equipment` and `FishFood` are all products. The enums hold the fixed facts about each kind of fish and equipment, and the factories build the products.
  
 ```mermaid
