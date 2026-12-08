@@ -109,6 +109,265 @@ On Windows PowerShell, use `.\mvnw.cmd javafx:run`.
 - Sequence diagram (e.g. buying an item from the shop)
 - _TODO: add diagrams and check them against the code_
 
+`Fish`, `Equipment` and `FishFood` are all products. The enums hold the fixed facts about each kind of fish and equipment, and the factories build the products.
+ 
+```mermaid
+classDiagram
+    direction TB
+ 
+    class Product {
+        <<abstract>>
+        -String id
+        -double price
+        +getId() String
+        +getPrice() double
+        +getType() Class
+    }
+ 
+    class Fish {
+        -FishSpecies species
+        -String name
+        -boolean inAquarium
+        -double health
+        -double hunger
+        +getSpecies() FishSpecies
+        +getName() String
+        +setName(String name)
+        +getHealth() double
+        +setHealth(double health)
+        +getHunger() double
+        +setHunger(double hunger)
+        +getInAquarium() boolean
+        +setInAquarium(boolean inAquarium)
+    }
+ 
+    class Equipment {
+        -EquipmentTypes equipmentType
+        +getEquipmentType() EquipmentTypes
+        +getName() String
+        +getSlot() Slot
+        +getTier() int
+    }
+ 
+    class FishFood {
+        -int quantity
+        +getQuantity() int
+    }
+ 
+    class FishSpecies {
+        <<enumeration>>
+        -String speciesName
+        -double price
+        -String avatarPath
+        -EquipmentTypes equipment
+        +getSpeciesName() String
+        +getPrice() double
+        +getAvatarPath() String
+        +getReqEquipment() Optional~EquipmentTypes~
+    }
+ 
+    class EquipmentTypes {
+        <<enumeration>>
+        -String equipmentName
+        -Slot slot
+        -int tier
+        -double price
+        -String avatarPath
+        +getNextTier() EquipmentTypes
+        +find(Slot slot, int tier) EquipmentTypes
+        +getEquipmentName() String
+        +getSlot() Slot
+        +getTier() int
+        +getPrice() double
+        +getAvatarPath() String
+    }
+ 
+    class Slot {
+        <<enumeration>>
+        FILTER
+        HEATER
+        AIRPUMP
+        AUTOFEEDER
+        LIGHT
+        CONDITIONER
+        THERMOMETER
+    }
+ 
+    class FishFactory {
+        +createRandomFish() Fish
+    }
+ 
+    class EquipmentFactory {
+        +createEquipment(EquipmentTypes type) Equipment
+        +createRandomEquipment() Equipment
+    }
+ 
+    class FishFoodFactory {
+        +createFishFood() FishFood
+    }
+ 
+    Product <|-- Fish
+    Product <|-- Equipment
+    Product <|-- FishFood
+    Fish --> FishSpecies : species
+    Equipment --> EquipmentTypes : equipmentType
+    FishSpecies --> "0..1" EquipmentTypes : requires
+    EquipmentTypes --> Slot : slot
+    FishFactory ..> Fish : creates
+    EquipmentFactory ..> Equipment : creates
+    FishFoodFactory ..> FishFood : creates
+```
+ 
+### Class diagram: service layer (game state and rules)
+ 
+`GameService` is the single entry point for player actions. `GameState` holds the shared objects, and `Timer` advances the game once per second.
+`Product`, `Fish` and `Equipment` appear here as empty boxes because they are drawn in full in the model diagram above.
+ 
+```mermaid
+classDiagram
+    direction TB
+ 
+    class GameService {
+        +double FEED_AMOUNT
+        +double SELL_RATIO
+        +double COINS_PER_FEED
+        +buy(Product product) Result
+        +moveToAquarium(Fish fish) Result
+        +placeEquipment(Equipment equipment) Result
+        +feed(Fish fish) Result
+        +sellFish(Fish fish) Result
+        +resetStore() Result
+        +getState() GameState
+    }
+ 
+    class Result {
+        <<record>>
+        boolean success
+        String message
+    }
+ 
+    class GameState {
+        -Inventory inventory
+        -Aquarium aquarium
+        -StoreService store
+        +getInventory() Inventory
+        +getAquarium() Aquarium
+        +getStore() StoreService
+        +removeDeadFish(Fish fish)
+    }
+ 
+    class Timer {
+        -int incomeSec
+        +start()
+        +stop()
+        +tick()
+    }
+ 
+    class StoreService {
+        +int RESTOCK_INTERVAL
+        -List~Product~ catalog
+        -int secondsUntilRestock
+        +buyProduct(Inventory inventory, Product product) Product
+        +tick(Inventory inventory)
+        +resetStore(Inventory inventory)
+        +getSecondsUntilRestock() int
+        +getAvailableProducts() List~Product~
+        +removeProduct(Product product) boolean
+    }
+ 
+    class Inventory {
+        -int fishFood
+        -double money
+        -List~Fish~ ownedFish
+        -List~Equipment~ ownedEquipment
+        -Map~Slot,EquipmentTypes~ bestOwned
+        +addProduct(Product product) boolean
+        +removeFish(Fish fish) boolean
+        +removeEquipment(Equipment equipment) boolean
+        +getOwnedFish() List~Fish~
+        +getOwnedEquipment() List~Equipment~
+        +getInstalled(Slot slot) EquipmentTypes
+        +useFishFood() boolean
+        +addFishFood(int amount)
+        +getFishFood() int
+        +getMoney() double
+        +setMoney(double money)
+    }
+ 
+    class Aquarium {
+        -int capacity
+        -List~Fish~ fish
+        -List~EquipmentTypes~ equipmentList
+        +addFish(Fish newFish) boolean
+        +removeFish(Fish existingFish) boolean
+        +isFull() boolean
+        +getFish() List~Fish~
+        +getCapacity() int
+        +addEquipment(EquipmentTypes newEquipment)
+        +checkForEquipment(EquipmentTypes equipment) boolean
+    }
+ 
+    GameService --> GameState : uses
+    GameService ..> Result : returns
+    GameState *-- Inventory
+    GameState *-- Aquarium
+    GameState *-- StoreService
+    Timer --> GameState : ticks
+    StoreService ..> Inventory : charges and fills
+    StoreService o-- Product : catalog
+    Inventory o-- Fish
+    Inventory o-- Equipment
+    Aquarium o-- Fish
+```
+ 
+### Sequence diagram: buying an item from the shop
+ 
+This shows what happens when the player clicks Buy, including the ways the purchase can fail. A failed purchase never takes coins.
+ 
+```mermaid
+sequenceDiagram
+    actor Player
+    participant ShopView
+    participant GameService
+    participant StoreService
+    participant Inventory
+ 
+    Player->>ShopView: clicks Buy
+    ShopView->>GameService: buy(product)
+ 
+    alt product is null
+        GameService-->>ShopView: Result(false, Nothing selected.)
+    else not enough coins
+        GameService->>Inventory: getMoney()
+        Inventory-->>GameService: money
+        GameService-->>ShopView: Result(false, Not enough coins.)
+    else the player can afford it
+        GameService->>StoreService: buyProduct(inventory, product)
+ 
+        alt product is no longer in the shop
+            StoreService-->>GameService: null
+            GameService-->>ShopView: Result(false, This item is no longer available.)
+        else product is still in the shop
+            StoreService->>Inventory: addProduct(product)
+ 
+            alt inventory refuses it, for example a tier already owned
+                Inventory-->>StoreService: false
+                StoreService-->>GameService: null
+                GameService-->>ShopView: Result(false, This item is no longer available.)
+            else inventory accepts it
+                Inventory-->>StoreService: true
+                StoreService->>Inventory: setMoney(money minus price)
+                StoreService->>StoreService: remove product from the catalog (fish food stays)
+                StoreService->>StoreService: if equipment, stock the next tier
+                StoreService-->>GameService: product
+                GameService-->>ShopView: Result(true, Purchased for N coins.)
+            end
+        end
+    end
+ 
+    ShopView-->>Player: shows the message and redraws the list
+```
+
 ### 5. Build and Run
 - See [Get Started](#get-started)
 
