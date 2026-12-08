@@ -613,6 +613,14 @@ I used ChatGPT to support my work on the fish food factory, music player, and fi
 - **Code explanations:** ChatGPT helped me understand input validation, UUID generation, event handlers, and automatic bar updates.
 - **Review and adaptation:** I reviewed the suggestions and requested changes to fit our project structure and the features I was implementing.
 
+**Tony Lam 222417505**
+
+I used Google Gemini for explainations and debugging during my development:
+
+- **Code explainations:** Helped explain how certain processes worked regarding JavaFX UI and overall general structure.
+- **Debugging:** Helped identify a Maven build failure through a corrupted environment variable preventing compiling.
+
+
 ---
 
 ## Patterns in Codespace
