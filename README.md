@@ -38,9 +38,61 @@ On Windows PowerShell, use `.\mvnw.cmd javafx:run`.
 ## Project Documentation (Outline)
 
 ### 1. Code Structure
-- Packages: `ui`, `model`, `store`, and the `GameService` / `GameState` entry points
-- Class responsibilities (one short line per class, aiming for cohesive classes)
-- _TODO: confirm the list of classes and their responsibilities_
+- Packages: `com.aquaterra` (entry points and services), `ui`, `model`, `fish`, and `store`
+- Dependencies point one way: `ui` calls `GameService`, which changes the `model`, `fish`, and `store` classes. The model never depends on the UI.
+
+**`com.aquaterra` (entry points and services)**
+
+| Class | Responsibility |
+|-------|----------------|
+| `Main` | JavaFX entry point: creates the game, starts the timer, shows the first page, and saves on exit |
+| `GameService` | Single entry point for every player action (buy, sell, feed, install, move to tank, restock); returns a `Result` |
+| `GameState` | Holds the shared `Inventory`, `Aquarium`, and `StoreService`; computes equipment checks and bonuses |
+| `Timer` | Once-per-second game loop: store countdown, fish hunger, health, equipment damage, and passive income |
+| `SaveService` | Saves and loads game state to and from a JSON file |
+| `SaveData` | Serializable snapshot records (including fish and equipment data) used by `SaveService` |
+
+**`model`**
+
+| Class | Responsibility |
+|-------|----------------|
+| `Product` | Abstract base for anything with an id and a price |
+| `Equipment` | A piece of equipment owned or installed by the player |
+| `EquipmentTypes` | Enum of equipment types, their slots, tiers, and coin modifiers |
+| `EquipmentFactory` | Creates equipment of a given or random type |
+| `Inventory` | The player's money, fish food, owned fish, and owned equipment |
+| `Aquarium` | The fish and installed equipment in the tank, with a capacity limit |
+
+**`fish`**
+
+| Class | Responsibility |
+|-------|----------------|
+| `Fish` | A fish with species, health, hunger, and tank status |
+| `FishSpecies` | Enum of species with price, required equipment, and image |
+| `FishFactory` | Creates random or specific fish |
+| `FishFood` | A quantity of fish food as a product |
+| `FishFoodFactory` | Creates fish food products with unique ids |
+
+**`store`**
+
+| Class | Responsibility |
+|-------|----------------|
+| `Store` | Holds the products for sale and rejects duplicate ids |
+| `StoreCatalog` | Builds a store with the default fish and equipment |
+| `StoreService` | Restock countdown, restocking, and purchases |
+
+**`ui`**
+
+| Class | Responsibility |
+|-------|----------------|
+| `Page` | Abstract base for every screen: nav bar placement and `onShow` / `refreshCounters` hooks |
+| `SceneNavigator` | Shows one page at a time, builds the nav bar and top counters, and disposes old pages |
+| `HomeView`, `ShopView`, `InventoryView`, `AquariumView`, `MusicPlayerView` | The screens; they display state and send clicks to `GameService` |
+| `FishGridPane` | Draws the fish grid with live health and hunger bars |
+| `MusicPlayer` | Background music player with clickable controls over the device artwork |
+| `SoundEffects` | Click, feed, startup, and ambient sounds |
+| `Theme` | Shared stylesheet path, style class names, and sizes |
+| `uiFactory` | Static helpers that create styled buttons, labels, and icons |
 
 ### 2. Error Handling
 - Predictable errors: `GameService.Result(success, message)` for player actions
