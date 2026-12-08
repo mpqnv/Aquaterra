@@ -10,15 +10,22 @@ public class Fish extends Product {
     private double health;
     private double hunger;
 
+    /**
+     * Creates a fish of the specified species with its default name and condition.
+     *
+     * @param id unique product identifier
+     * @param species fish species
+     * @throws IllegalArgumentException if species is null
+     */
     public Fish(String id, FishSpecies species) {
+        if (species == null) {
+            throw new IllegalArgumentException("Species cannot be null");
+        }
         super(id, species.getPrice());
         initFish(species);
     }
 
     private void initFish(FishSpecies species) {
-        if (species == null) {
-            throw new IllegalArgumentException("Species cannot be null");
-        }
         this.species = species;
         this.inAquarium = false;
         this.name = species.getSpeciesName();
@@ -34,10 +41,16 @@ public class Fish extends Product {
         return name;
     }
 
+    /**
+     * @return health from 0 to 100
+     */
     public double getHealth() {
         return health;
     }
 
+    /**
+     * @return hunger from 0 to 100
+     */
     public double getHunger() {
         return hunger;
     }
@@ -54,11 +67,17 @@ public class Fish extends Product {
         this.inAquarium = inAquarium;
     }
 
+    /**
+     * Sets health, limiting value to the range 0 through 100.
+     */
     public void setHealth(double health) {
         // limit health to between 0 - 100
         this.health = Math.max(0, Math.min(100, health));
     }
 
+    /**
+     * Sets hunger, limiting value to the range 0 through 100.
+     */
     public void setHunger(double hunger) {
         // limit hunger to between 0 - 100
         this.hunger = Math.max(0, Math.min(100, hunger));

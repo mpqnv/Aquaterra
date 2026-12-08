@@ -15,6 +15,12 @@ public class Main extends Application {
     private SceneNavigator navigator;
     private final SaveService saveService = new SaveService(Path.of("save.json"));
 
+    /**
+     * Initializes the game state, screens, and recurring game timer.
+     *
+     * @param stage primary JavaFX window
+     * @throws IOException if startup fails due to an I/O error
+     */
     @Override
     public void start(Stage stage) throws IOException {
         gameState = new GameState();
@@ -31,6 +37,11 @@ public class Main extends Application {
         gameTimer.start();
     }
 
+    /**
+     * Stops game activity and saves the current state when available.
+     *
+     * @throws IOException if saving the game state fails
+     */
     @Override
     public void stop() throws IOException{
         gameTimer.stop();

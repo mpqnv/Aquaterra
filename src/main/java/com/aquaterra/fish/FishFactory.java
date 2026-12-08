@@ -9,6 +9,11 @@ public class FishFactory {
 
     private static final Random random = new Random();
 
+    /**
+     * Creates a fish of a randomly selected species.
+     *
+     * @return the newly created fish
+     */
     public static Fish createRandomFish() {
         FishSpecies[] species = FishSpecies.values();
         int index = random.nextInt(species.length);

@@ -51,6 +51,11 @@ public enum FishSpecies {
         return avatarPath;
     }
 
+    /**
+     * Returns the equipment required by this species, if any.
+     *
+     * @return required equipment, or an empty optional if none is required
+     */
     public Optional<EquipmentTypes> getReqEquipment() {
         return Optional.ofNullable(equipment);
     }

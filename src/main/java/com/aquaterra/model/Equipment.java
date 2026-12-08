@@ -4,6 +4,13 @@ package com.aquaterra.model;
 public class Equipment extends Product {
     private final EquipmentTypes equipmentType;
 
+    /**
+     * Creates equipment of the specified type.
+     *
+     * @param id unique product identifier
+     * @param equipmentType equipment type
+     * @throws IllegalArgumentException if the equipment type is null
+     */
     public Equipment(String id, EquipmentTypes equipmentType) {
         super(id, requireEquipmentType(equipmentType).getPrice());
         this.equipmentType = equipmentType;

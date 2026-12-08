@@ -13,6 +13,11 @@ public class HomeView extends Page {
     private final Label fishLabel = uiFactory.label("");
     private final Label foodLabel = uiFactory.label("");
 
+    /**
+     * Creates the home screen for the supplied game service.
+     *
+     * @param service service providing the shared game state
+     */
     public HomeView(GameService service) {
         this.state = service.getState();
 
@@ -32,6 +37,7 @@ public class HomeView extends Page {
         refresh();
     }
 
+    /** Uses larger navigation buttons on the home screen. */
     @Override
     public boolean usesLargeNav() {
         return true;

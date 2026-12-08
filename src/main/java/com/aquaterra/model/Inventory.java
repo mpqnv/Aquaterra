@@ -17,6 +17,13 @@ public class Inventory {
     private final Map<EquipmentTypes.Slot, EquipmentTypes> bestOwned = new EnumMap<>(EquipmentTypes.Slot.class);
     private double money;
 
+    /**
+     * Creates an inventory with the specified starting balances.
+     *
+     * @param startingMoney initial coin balance
+     * @param startingFishFood initial fish food quantity
+     * @throws IllegalArgumentException if either starting value is negative
+     */
     public Inventory(int startingMoney, int startingFishFood) {
         if (startingMoney < 0) {
             throw new IllegalArgumentException("Money cannot be negative");
@@ -29,6 +36,12 @@ public class Inventory {
         this.ownedFish = new ArrayList<>();
     }
 
+    /**
+     * Adds a supported product to the inventory.
+     *
+     * @param product product to add
+     * @return true if the product was accepted
+     */
     public boolean addProduct(Product product) {
         if (product == null) {
             return false;
@@ -64,18 +77,40 @@ public class Inventory {
         return false;
     }
 
+    /**
+     * Returns the equipment currently owned.
+     *
+     * @return an unmodifiable list of owned equipment
+     */
     public List<Equipment> getOwnedEquipment() {
         return Collections.unmodifiableList(ownedEquipment);
     }
 
+    /**
+     * Returns the best owned equipment type for a slot.
+     *
+     * @param slot equipment slot to look up
+     * @return best owned type for the slot, or null if none is owned
+     */
     public EquipmentTypes getInstalled(EquipmentTypes.Slot slot) {
         return bestOwned.get(slot);
     }
 
+    /**
+     * Removes the specified equipment from the owned equipment list.
+     *
+     * @param equipment equipment to remove
+     * @return true if the equipment was present and removed
+     */
     public boolean removeEquipment(Equipment equipment) {
         return ownedEquipment.remove(equipment);
     }
 
+    /**
+     * Consumes one unit of fish food when any remains.
+     *
+     * @return true if a unit was consumed
+     */
     public boolean useFishFood() {
         if (fishFood <= 0) {
             return false;
@@ -84,6 +119,11 @@ public class Inventory {
         return true;
     }
 
+    /**
+     * Adds fish food when the supplied amount is positive.
+     *
+     * @param amount amount of fish food to add
+     */
     public void addFishFood(int amount) {
         if (amount > 0) {
             fishFood += amount;
@@ -94,6 +134,11 @@ public class Inventory {
         return fishFood;
     }
 
+    /**
+     * Returns the fish currently owned.
+     *
+     * @return an unmodifiable list of owned fish
+     */
     public List<Fish> getOwnedFish() {
         return Collections.unmodifiableList(ownedFish);
     }
@@ -102,12 +147,23 @@ public class Inventory {
         return money;
     }
 
+    /**
+     * Sets the coin balance when the supplied value is non-negative.
+     *
+     * @param money new balance
+     */
     public void setMoney(double money) {
         if (money >= 0) {
             this.money = money;
         }
     }
 
+    /**
+     * Removes a fish from the owned fish list.
+     *
+     * @param fish fish to remove
+     * @return true if the fish was present and removed
+     */
     public boolean removeFish(Fish fish) {
         return ownedFish.remove(fish);
     }

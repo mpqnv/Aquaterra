@@ -6,6 +6,14 @@ import com.aquaterra.model.Product;
 public class FishFood extends Product {
     private final int quantity;
 
+    /**
+     * Creates a fish food product with the specified price and quantity.
+     *
+     * @param id unique product identifier
+     * @param price product price
+     * @param quantity amount of food in the product; must be positive
+     * @throws IllegalArgumentException if the identifier or price is invalid or quantity is not positive
+     */
     public FishFood(String id, double price, int quantity) {
         super(id, price);
 

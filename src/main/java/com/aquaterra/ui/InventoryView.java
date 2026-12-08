@@ -30,6 +30,11 @@ public class InventoryView extends Page {
     private final VBox listContainer = new VBox(10);
     private final Label statusLabel = new Label();
 
+    /**
+     * Creates the inventory screen for the supplied game service.
+     *
+     * @param service service used to access and update the game
+     */
     public InventoryView(GameService service) {
         this.service = service;
         this.state = service.getState();
