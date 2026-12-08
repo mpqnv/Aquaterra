@@ -103,7 +103,8 @@ On Windows PowerShell, use `.\mvnw.cmd javafx:run`.
 - Public methods of `GameService`, `Inventory`, `StoreService`, and `Aquarium`
 - Preconditions, return values, and failure behavior
 
-<img width="1212" height="402" alt="image" src="https://github.com/user-attachments/assets/aa747a58-ebf5-4279-898c-af0209ffa4d1" />
+<img width="1210" height="378" alt="image" src="https://github.com/user-attachments/assets/304119fe-b4c4-442f-9d52-610e03935cb9" />
+
 
 
 
