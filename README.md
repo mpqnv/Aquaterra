@@ -538,4 +538,4 @@ I used ChatGPT to support my work on the fish food factory, music player, and fi
     - **InventoryView** creates *statsLabel*, *messageLabel*, empty state text, and action buttons for *Add to tank*, *Sell*, and *Install*.
     - **ShopView**, **HomeView**, and **SceneNavigator** follow the same pattern.
 
-## Test Results
+
