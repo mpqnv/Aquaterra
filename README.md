@@ -111,11 +111,6 @@ Generate the Javadoc with `./mvnw javadoc:javadoc` (on Windows PowerShell, `.\mv
 
 **Result:** `BUILD SUCCESS` (about 3 seconds). The HTML is written to `target/reports/apidocs/`; open `index.html` to browse it.
 
-The build reports 100 Javadoc warnings by default, and none of them fail it. `pom.xml` now sets `<doclint>all,-missing</doclint>` on the `maven-javadoc-plugin`, so missing-comment warnings are no longer reported. The 100 warnings fell into these groups:
-- Records (`GameService.Result`, `SaveData`, `FishData`, `EquipmentData`) have no `@param` tags.
-- Public getters, setters, constants, and enum values have no comment (`Equipment`, `EquipmentTypes`, `Fish`, `FishSpecies`, `Inventory`, `GameState`, `Theme`, and others).
-- Classes that use a default constructor have no comment (`Main`, `Page`, `Store`, `StoreCatalog`, and the factories).
-- A few `@return` tags are missing, or have no main description (`EquipmentTypes.getCoinModifier`, `StoreService.getAvailableProducts`, `Fish` health and hunger getters).
 
 ### 4. UML Diagrams
 - Class diagram (model and service layers)
