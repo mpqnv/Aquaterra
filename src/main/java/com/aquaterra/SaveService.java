@@ -40,7 +40,7 @@ public class SaveService {
      * @param savePath path to the save file
      */
     public SaveService(Path savePath) {
-        this.savePath = savePath;
+        this.savePath = savePath.toAbsolutePath();
     }
 
     /**

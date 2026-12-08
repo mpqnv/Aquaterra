@@ -23,7 +23,7 @@ public class Main extends Application {
      */
     @Override
     public void start(Stage stage) throws IOException {
-        gameState = new GameState();
+        gameState = saveService.loadOrNew();
         gameTimer = new Timer(gameState);
         navigator = new SceneNavigator(new GameService(gameState));
 

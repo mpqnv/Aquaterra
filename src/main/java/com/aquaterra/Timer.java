@@ -125,8 +125,7 @@ public class Timer {
         }
     }
 
-    // checkForEquipment accepts the required tier or better, so upgrades still
-    // count
+    // checkForEquipment accepts the required tier or better, so upgrades still count
     private void updateEquipment(Fish fish, FishTimer timer) {
         boolean missingEquip = fish.getSpecies()
                 .getReqEquipment()
