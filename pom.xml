@@ -81,6 +81,16 @@
                 </configuration>
             </plugin>
 
+            <!-- Javadoc: don't warn about missing comments -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.12.0</version>
+                <configuration>
+                    <doclint>all,-missing</doclint>
+                </configuration>
+            </plugin>
+
         </plugins>
     </build>
 
