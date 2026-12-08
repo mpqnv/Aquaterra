@@ -102,7 +102,20 @@ On Windows PowerShell, use `.\mvnw.cmd javafx:run`.
 ### 3. API Contracts (Javadoc)
 - Public methods of `GameService`, `Inventory`, `StoreService`, and `Aquarium`
 - Preconditions, return values, and failure behavior
-- _TODO: add missing Javadoc, then generate it with `./mvnw javadoc:javadoc`_
+
+Generate the Javadoc:
+```bash
+./mvnw javadoc:javadoc
+```
+On Windows PowerShell, use `.\mvnw.cmd javadoc:javadoc`.
+
+**Result:** `BUILD SUCCESS` (about 8 seconds). The HTML is written to `target/reports/apidocs/`; open `index.html` to browse it.
+
+The build reports 100 Javadoc warnings, and none of them fail it. They fall into these groups:
+- Records (`GameService.Result`, `SaveData`, `FishData`, `EquipmentData`) have no `@param` tags.
+- Public getters, setters, constants, and enum values have no comment (`Equipment`, `EquipmentTypes`, `Fish`, `FishSpecies`, `Inventory`, `GameState`, `Theme`, and others).
+- Classes that use a default constructor have no comment (`Main`, `Page`, `Store`, `StoreCatalog`, and the factories).
+- A few `@return` tags are missing, or have no main description (`EquipmentTypes.getCoinModifier`, `StoreService.getAvailableProducts`, `Fish` health and hunger getters).
 
 ### 4. UML Diagrams
 - Class diagram (model and service layers)
