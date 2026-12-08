@@ -95,9 +95,59 @@ On Windows PowerShell, use `.\mvnw.cmd javafx:run`.
 | `uiFactory` | Static helpers that create styled buttons, labels, and icons |
 
 ### 2. Error Handling
-- Predictable errors: `GameService.Result(success, message)` for player actions
-- Exceptions for invalid construction (`IllegalArgumentException`)
-- _TODO: document each failure case and its message_
+#### Player Action Failures
+
+| Action | Failure case | Message |
+| --- | --- | --- |
+| Buy | No product selected | `Nothing selected.` |
+| Buy | Insufficient coins | `Not enough coins.` |
+| Buy | Product unavailable or rejected by inventory | `This item is no longer available.` |
+| Move fish | Fish is null or not owned | `You don't own this fish.` |
+| Move fish | Fish is already placed | `Fish is already in the aquarium.` |
+| Move fish | Aquarium rejects placement | `The aquarium is full.` |
+| Install equipment | Equipment is null or not owned | `You don't own this equipment.` |
+| Install equipment | Equipment type is missing | `This equipment can't be installed.` |
+| Install equipment | Required tier or a higher tier is already installed | `<equipment name> is already installed.` |
+| Feed | Fish is null or not placed | `Fish must be in the aquarium.` |
+| Feed | Fish has zero health | `Fish is dead.` |
+| Feed | Hunger reserve is already full | `<fish name> is not hungry.` |
+| Feed | No food remains | `No fish food left.` |
+| Sell | Fish is null or not owned | `You don't own this fish.` |
+
+#### Validation and Storage Errors
+
+| Failure case | Exception | Message |
+| --- | --- | --- |
+| Product ID is null or blank | `IllegalArgumentException` | `ID cannot be blank` |
+| Product price is negative | `IllegalArgumentException` | `Price cannot be negative` |
+| Fish food price is infinity or NaN | `IllegalArgumentException` | `Invalid price` |
+| Fish food quantity is zero or negative | `IllegalArgumentException` | `Quantity must be positive` |
+| Starting money is negative | `IllegalArgumentException` | `Money cannot be negative` |
+| Starting food is negative | `IllegalArgumentException` | `Fish food cannot be negative` |
+| Equipment type is null | `IllegalArgumentException` | `Equipment type cannot be null` |
+| Null product added to `Store` | `IllegalArgumentException` | `product is not properly defined` |
+| Duplicate product ID added to `Store` | `IllegalArgumentException` | `Duplicate product ID` |
+| Null fish added to `Aquarium` | `NullPointerException` | `Fish must not be null` |
+| Saved data fails restoration validation | `IOException` | `Invalid save data.` |
+| File reading, JSON parsing, or writing fails | `IOException` | Message supplied by the file or JSON operation. |
+
+#### Music Errors
+
+| Failure case | Displayed message |
+| --- | --- |
+| Music resource is missing | `Music file could not be found.` |
+| Media loading fails | `Unable to load this music file.` |
+| Media playback reports an error | `Unable to play this music file.` |
+
+#### Failures Reported Through Return Values
+
+- `Inventory.addProduct()` returns `false` for null or unsupported products, duplicate fish/equipment IDs, or an equipment tier already purchased or exceeded.
+- `Inventory.useFishFood()` returns `false` when no food remains.
+- `Aquarium.addFish()` returns `false` when the aquarium is full or the fish is already placed.
+- Removal methods return `false` when the requested item is absent.
+- `StoreService.buyProduct()` returns `null` when its arguments, product availability, balance, or inventory acceptance prevent the purchase.
+- `Store.getProductByID()` returns `null` when no matching product is found.
+- A missing fish image is skipped while the fish’s name and status information remain available.
 
 ### 3. API Contracts (Javadoc)
 - Public methods of `GameService`, `Inventory`, `StoreService`, and `Aquarium`
@@ -425,7 +475,7 @@ Additional test coverage could include hunger and health timers, fish death, cor
 - Why `GameService` is the single entry point for the UI
 - Why factories create products
 - See [Patterns in Codespace](#patterns-in-codespace)
-- ## Trade-offs and Alternatives Considered
+- #### Trade-offs and Alternatives Considered
 
 - **Centralised game actions:** `GameService` keeps action validation and feedback in one place. Calling model methods directly from each view would require fewer layers, but could duplicate checks across screens.
 
