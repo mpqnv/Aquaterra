@@ -36,7 +36,7 @@ public class SaveService {
 
     // accept file location and store absolute path
     public SaveService(Path savePath) {
-        this.savePath = savePath;
+        this.savePath = savePath.toAbsolutePath();
     }
 
     // add save info to a file
