@@ -81,11 +81,6 @@ public class InventoryView extends Page {
         refresh();
     }
 
-    @Override
-    public void refreshCounters() {
-        refresh();
-    }
-
     private void refresh() {
         listContainer.getChildren().clear();
 
